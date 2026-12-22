@@ -3,6 +3,7 @@
    CREATED BY BAYY OFFICIAL
 ============================== */
 
+// ELEMENTS
 const welcomePage = document.getElementById("welcomePage");
 const enterWebsite = document.getElementById("enterWebsite");
 const dashboardPage = document.getElementById("dashboardPage");
@@ -28,11 +29,9 @@ const funMessage = document.getElementById("funMessage");
 let welcomeTimer;
 let visitorCounted = false;
 
-
 // MENU ITEMS
 const menuItems = document.querySelectorAll(".glass-menu-item");
 const actionCards = document.querySelectorAll(".action-card");
-
 
 // PAGE SECTIONS
 const sections = {
@@ -46,7 +45,6 @@ const sections = {
     settings: document.getElementById("settingsSection")
 };
 
-
 // PAGE TITLES
 const titles = {
     dashboard: "Dashboard",
@@ -59,16 +57,13 @@ const titles = {
     settings: "Settings"
 };
 
-
 // SHOW DASHBOARD
 function showDashboard() {
-
     if (welcomeTimer) {
         clearTimeout(welcomeTimer);
     }
 
     if (!welcomePage.classList.contains("hidden")) {
-
         welcomePage.classList.add("welcome-leaving");
 
         setTimeout(() => {
@@ -86,16 +81,13 @@ function showDashboard() {
     }
 }
 
-
 // WELCOME TIMER
 welcomeTimer = setTimeout(showDashboard, 3200);
 
 enterWebsite.addEventListener("click", showDashboard);
 
-
 // OPEN PAGE
 function openPage(page) {
-
     if (!sections[page]) return;
 
     Object.values(sections).forEach(section => {
@@ -126,63 +118,44 @@ function openPage(page) {
     });
 }
 
-
 // MENU NAVIGATION
 menuItems.forEach(item => {
-
     item.addEventListener("click", () => {
-
         openPage(item.dataset.page);
-
         closeGlassMenu();
-
     });
-
 });
-
 
 // ACTION CARDS
 actionCards.forEach(card => {
-
     const go = () => {
-        openPage(card.dataset.page);
+        if (card.dataset.page) {
+            openPage(card.dataset.page);
+        }
     };
 
     card.addEventListener("click", go);
 
     card.addEventListener("keydown", event => {
-
         if (
             event.key === "Enter" ||
             event.key === " "
         ) {
-
             event.preventDefault();
-
             go();
-
         }
-
     });
-
 });
-
 
 // PROFILE BUTTON
 if (profileButton) {
-
     profileButton.addEventListener("click", () => {
-
         openPage("profile");
-
     });
-
 }
-
 
 // THEME SYSTEM
 function applyTheme(theme, logChange = false) {
-
     const light = theme === "light";
 
     document.body.classList.toggle(
@@ -205,21 +178,16 @@ function applyTheme(theme, logChange = false) {
     );
 
     if (logChange) {
-
         addActivity(
             "Theme Changed",
             "Theme changed to " +
             (light ? "Light Mode" : "Dark Mode")
         );
-
     }
-
 }
-
 
 // TOGGLE THEME
 function toggleTheme() {
-
     const lightNow =
         document.body.classList.contains("light-mode");
 
@@ -227,40 +195,30 @@ function toggleTheme() {
         lightNow ? "dark" : "light",
         true
     );
-
 }
-
 
 // THEME EVENTS
 themeToggle.addEventListener("click", toggleTheme);
 
 if (settingsThemeToggle) {
-
     settingsThemeToggle.addEventListener(
         "click",
         toggleTheme
     );
-
 }
 
 applyTheme(
     localStorage.getItem("hprv_theme") || "dark"
 );
 
-
 // MUSIC PLAYER
 musicToggle.addEventListener("click", async () => {
-
     if (backgroundMusic.paused) {
-
         try {
-
             await backgroundMusic.play();
 
             musicDisc.classList.add("playing");
-
             musicToggle.textContent = "❚❚";
-
             musicStatus.textContent = "Now Playing";
 
             addActivity(
@@ -269,48 +227,33 @@ musicToggle.addEventListener("click", async () => {
             );
 
         } catch (error) {
-
             musicStatus.textContent = "Audio unavailable";
-
             console.error("Music error:", error);
-
         }
 
     } else {
-
         backgroundMusic.pause();
 
         musicDisc.classList.remove("playing");
-
         musicToggle.textContent = "▶";
-
         musicStatus.textContent = "Paused";
 
         addActivity(
             "Music Paused",
             "DJ Amnesia playback paused"
         );
-
     }
-
 });
-
 
 // MUSIC ENDED
 backgroundMusic.addEventListener("ended", () => {
-
     musicDisc.classList.remove("playing");
-
     musicToggle.textContent = "▶";
-
     musicStatus.textContent = "Ready to play";
-
 });
-
 
 // VISITOR COUNTER
 function updateVisitors() {
-
     // Counter demo tersimpan di browser/perangkat ini.
     // Ini bukan statistik pengunjung global.
 
@@ -327,13 +270,10 @@ function updateVisitors() {
 
     document.getElementById("visitorCount").textContent =
         visitors.toLocaleString("id-ID");
-
 }
-
 
 // FEATURE STATISTICS
 function updateFeatureStats() {
-
     const totalFeatures =
         document.querySelectorAll("[data-feature]").length;
 
@@ -345,78 +285,56 @@ function updateFeatureStats() {
 
     document.getElementById("categoryCount").textContent =
         totalCategories.toLocaleString("id-ID");
-
 }
 
 updateFeatureStats();
 
-
 // ACTIVITY SYSTEM
 function addActivity(title, description) {
-
     const activityList =
         document.getElementById("activityList");
 
     if (!activityList) return;
 
     const item = document.createElement("div");
-
     item.className = "activity-item";
 
     const dot = document.createElement("span");
-
     dot.className = "activity-dot";
 
     const content = document.createElement("div");
 
     const heading = document.createElement("h4");
-
     heading.textContent = title;
 
     const text = document.createElement("p");
-
     text.textContent = description;
 
     content.append(heading, text);
-
     item.append(dot, content);
 
     activityList.prepend(item);
 
     while (activityList.children.length > 8) {
-
         activityList.removeChild(
             activityList.lastElementChild
         );
-
     }
-
 }
-
 
 // FUN ZONE MESSAGES
 const funMessages = [
-
     "Jangan lupa istirahat sebentar. Kamu sudah berusaha hari ini!",
-
     "Satu langkah kecil tetap membawa kamu lebih dekat ke tujuan.",
-
     "Semangat terus! Hal baik butuh proses.",
-
     "Hari ini kesempatan baru untuk mencoba sesuatu yang keren.",
-
     "Tetap jadi diri sendiri dan terus berkembang!",
-
     "Kalau belum berhasil, berarti masih ada kesempatan belajar."
-
 ];
-
 
 // RANDOM MOOD
 if (randomMoodButton) {
-
     randomMoodButton.addEventListener("click", () => {
-
         const message =
             funMessages[
                 Math.floor(Math.random() * funMessages.length)
@@ -428,60 +346,43 @@ if (randomMoodButton) {
             "Fun Zone",
             "Kamu mengacak Random Mood."
         );
-
     });
-
 }
-
 
 // CLOSE GLASS MENU
 function closeGlassMenu() {
-
     glassMenu.classList.remove("open");
 
     glassMenuTrigger.setAttribute(
         "aria-expanded",
         "false"
     );
-
 }
-
 
 // GLASS MENU TOGGLE
 glassMenuTrigger.addEventListener("click", () => {
-
     const open = glassMenu.classList.toggle("open");
 
     glassMenuTrigger.setAttribute(
         "aria-expanded",
         String(open)
     );
-
 });
-
 
 // CLOSE MENU WHEN CLICK OUTSIDE
 document.addEventListener("click", event => {
-
     if (!glassMenu.contains(event.target)) {
-
         closeGlassMenu();
-
     }
-
 });
-
 
 // ESCAPE KEY
 document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
-
         closeGlassMenu();
-
     }
-
 });
+
 
 /* ==============================
    BX8¿? API FEATURES
@@ -506,14 +407,16 @@ const fakeFFResult = document.getElementById("fakeFFResult");
 const fakeFFResultBox = document.getElementById("fakeFFResultBox");
 const fakeFFDownload = document.getElementById("fakeFFDownload");
 
-// STORE OBJECT URLS
+// OBJECT URL STORAGE
 let winkPreviewURL = null;
 let winkResultURL = null;
 let fakeFFResultURL = null;
 
-// RESPONSE IMAGE URL FINDER
+// FIND IMAGE URL IN API RESPONSE
 function findImageURL(data) {
-    if (!data || typeof data !== "object") return null;
+    if (!data || typeof data !== "object") {
+        return null;
+    }
 
     const possibleKeys = [
         "url",
@@ -541,9 +444,18 @@ function findImageURL(data) {
         }
     }
 
-    for (const key of ["data", "result", "output", "response"]) {
-        if (data[key] && typeof data[key] === "object") {
+    for (const key of [
+        "data",
+        "result",
+        "output",
+        "response"
+    ]) {
+        if (
+            data[key] &&
+            typeof data[key] === "object"
+        ) {
             const found = findImageURL(data[key]);
+
             if (found) return found;
         }
     }
@@ -551,17 +463,20 @@ function findImageURL(data) {
     return null;
 }
 
-// FETCH IMAGE RESULT
+// GET IMAGE RESULT
 async function getImageResult(response) {
     const contentType =
         response.headers.get("content-type") || "";
 
     if (!response.ok) {
-        throw new Error("Server API memberikan status " + response.status);
+        throw new Error(
+            "Server API memberikan status " + response.status
+        );
     }
 
     if (contentType.includes("image/")) {
         const blob = await response.blob();
+
         return URL.createObjectURL(blob);
     }
 
@@ -570,14 +485,14 @@ async function getImageResult(response) {
 
     if (!imageURL) {
         throw new Error(
-            "API merespons, tetapi URL gambar tidak ditemukan."
+            "URL gambar tidak ditemukan pada respons API."
         );
     }
 
     return imageURL;
 }
 
-// DOWNLOAD IMAGE HELPER
+// DOWNLOAD IMAGE
 async function downloadImage(url, filename) {
     try {
         const response = await fetch(url);
@@ -590,6 +505,7 @@ async function downloadImage(url, filename) {
         const objectURL = URL.createObjectURL(blob);
 
         const link = document.createElement("a");
+
         link.href = objectURL;
         link.download = filename;
 
@@ -602,15 +518,17 @@ async function downloadImage(url, filename) {
         }, 3000);
 
     } catch (error) {
-        // Fallback: open the image URL
-        window.open(url, "_blank", "noopener");
-
         console.error("Download error:", error);
+
+        // Fallback: open image in a new tab
+        window.open(url, "_blank", "noopener");
     }
 }
 
+
 /* ==============================
    HD IMAGE ENHANCER
+   IMG402 + WINK API
 ============================== */
 
 // IMAGE PREVIEW
@@ -621,7 +539,9 @@ if (winkImage) {
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            winkStatus.textContent = "File harus berupa gambar.";
+            winkStatus.textContent =
+                "File harus berupa gambar.";
+
             winkImage.value = "";
             return;
         }
@@ -641,8 +561,8 @@ if (winkImage) {
         winkPreviewURL = URL.createObjectURL(file);
 
         winkPreview.src = winkPreviewURL;
-        winkPreviewBox.classList.remove("hidden");
 
+        winkPreviewBox.classList.remove("hidden");
         winkResultBox.classList.add("hidden");
 
         winkStatus.textContent =
@@ -658,21 +578,24 @@ if (winkEnhanceButton) {
         if (!file) {
             winkStatus.textContent =
                 "Pilih gambar terlebih dahulu.";
+
             return;
         }
 
         const mode = winkMode.value;
 
         winkEnhanceButton.disabled = true;
-        winkEnhanceButton.textContent = "Memproses...";
+        winkEnhanceButton.textContent = "Processing...";
+
         winkStatus.textContent =
-            "Mengunggah gambar ke server...";
+            "Mengunggah gambar ke img402...";
 
         winkResultBox.classList.add("hidden");
 
         try {
-            // STEP 1: UPLOAD TO IMG402
+            // STEP 1: UPLOAD IMAGE
             const formData = new FormData();
+
             formData.append("image", file);
 
             const uploadResponse = await fetch(
@@ -694,13 +617,13 @@ if (winkEnhanceButton) {
 
             if (!uploadData.url) {
                 throw new Error(
-                    "Server upload tidak memberikan URL gambar."
+                    "URL gambar dari server upload tidak ditemukan."
                 );
             }
 
-            // STEP 2: SEND URL TO WINK API
+            // STEP 2: SEND IMAGE URL TO WINK
             winkStatus.textContent =
-                "Upload berhasil. Sedang meningkatkan kualitas gambar...";
+                "Upload berhasil. Memproses gambar...";
 
             const apiURL =
                 "https://api.azbry.com/api/tools/wink" +
@@ -709,10 +632,11 @@ if (winkEnhanceButton) {
 
             const response = await fetch(apiURL);
 
-            const resultURL = await getImageResult(response);
+            const resultURL =
+                await getImageResult(response);
 
-            // STEP 3: SHOW RESULT
-            if (winkResultURL) {
+            // STEP 3: DISPLAY RESULT
+            if (winkResultURL?.startsWith("blob:")) {
                 URL.revokeObjectURL(winkResultURL);
             }
 
@@ -728,7 +652,8 @@ if (winkEnhanceButton) {
 
             addActivity(
                 "HD Image Enhancer",
-                "Gambar berhasil diproses dengan mode " + mode.toUpperCase()
+                "Gambar berhasil diproses dengan mode " +
+                mode.toUpperCase()
             );
 
         } catch (error) {
@@ -736,7 +661,7 @@ if (winkEnhanceButton) {
 
             winkStatus.textContent =
                 "Gagal: " + error.message +
-                " Jika muncul pesan Failed to fetch, kemungkinan API memblokir CORS.";
+                " Jika Failed to fetch muncul, periksa koneksi atau izin CORS API.";
         } finally {
             winkEnhanceButton.disabled = false;
             winkEnhanceButton.textContent = "Enhance Image";
@@ -744,8 +669,10 @@ if (winkEnhanceButton) {
     });
 }
 
+
 /* ==============================
    FAKE LOBBY FREE FIRE
+   NEXRAY API
 ============================== */
 
 if (fakeFFButton) {
@@ -756,6 +683,7 @@ if (fakeFFButton) {
         if (!nickname) {
             fakeFFStatus.textContent =
                 "Masukkan nickname terlebih dahulu.";
+
             fakeFFNickname.focus();
             return;
         }
@@ -773,23 +701,27 @@ if (fakeFFButton) {
                 "https://api.nexray.web.id/maker/fakelobyff" +
                 "?nickname=" + encodeURIComponent(nickname);
 
+            // Test API response
             const response = await fetch(apiURL);
 
-            const resultURL = await getImageResult(response);
+            const resultURL =
+                await getImageResult(response);
 
-            if (fakeFFResultURL) {
+            if (fakeFFResultURL?.startsWith("blob:")) {
                 URL.revokeObjectURL(fakeFFResultURL);
             }
 
             fakeFFResultURL = resultURL;
 
             fakeFFResult.src = resultURL;
-            fakeFFDownload.href = resultURL;
 
             fakeFFResultBox.classList.remove("hidden");
 
             fakeFFStatus.textContent =
-                "Fake Lobby berhasil dibuat untuk " + nickname + "!";
+                "Fake Lobby berhasil dibuat untuk " +
+                nickname + "!";
+
+            fakeFFDownload.href = resultURL;
 
             addActivity(
                 "Fake Lobby FF",
@@ -801,7 +733,7 @@ if (fakeFFButton) {
 
             fakeFFStatus.textContent =
                 "Gagal membuat gambar: " + error.message +
-                " Jika muncul Failed to fetch, kemungkinan API memblokir CORS.";
+                " Periksa koneksi atau izin CORS API.";
         } finally {
             fakeFFButton.disabled = false;
             fakeFFButton.textContent = "Generate Lobby";
@@ -809,7 +741,7 @@ if (fakeFFButton) {
     });
 }
 
-// DOWNLOAD BUTTONS
+// DOWNLOAD WINK RESULT
 if (winkDownload) {
     winkDownload.addEventListener("click", async event => {
         event.preventDefault();
@@ -823,6 +755,7 @@ if (winkDownload) {
     });
 }
 
+// DOWNLOAD FAKE FF RESULT
 if (fakeFFDownload) {
     fakeFFDownload.addEventListener("click", async event => {
         event.preventDefault();
@@ -836,7 +769,19 @@ if (fakeFFDownload) {
     });
 }
 
-console.log("Bx8¿? API Features initialized.");
+// CLEAN UP OBJECT URLS
+window.addEventListener("beforeunload", () => {
+    [
+        winkPreviewURL,
+        winkResultURL,
+        fakeFFResultURL
+    ].forEach(url => {
+        if (url && url.startsWith("blob:")) {
+            URL.revokeObjectURL(url);
+        }
+    });
+});
+
 // CONSOLE
 console.log(
     "%c Bx8¿? WEB HUB ",
@@ -844,5 +789,5 @@ console.log(
 );
 
 console.log("Created by Bayy Official");
-
 console.log("System initialized successfully");
+console.log("Bx8¿? API Features initialized");
