@@ -991,4 +991,242 @@ body.light-mode .floating-nav {
     }
 }
 
+/* ================================
+   HPRV LIQUID GLASS POPUP MENU
+================================ */
+
+.glass-menu-container {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+}
+
+/* CIRCLE BUTTON */
+
+.glass-menu-trigger {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+    font-size: 23px;
+
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,0.28);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.25),
+        0 0 20px rgba(255,48,79,0.15);
+
+    transition:
+        transform 0.4s cubic-bezier(.16,1,.3,1),
+        background 0.3s,
+        box-shadow 0.3s;
+}
+
+.glass-menu-trigger:active {
+    transform: scale(0.88);
+}
+
+.menu-symbol {
+    transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+}
+
+.glass-menu-container.open .menu-symbol {
+    transform: rotate(90deg);
+}
+
+/* GLASS PANEL */
+
+.glass-menu-panel {
+    position: absolute;
+    bottom: 78px;
+    left: 50%;
+
+    width: 300px;
+    max-width: calc(100vw - 35px);
+
+    padding: 18px;
+
+    border-radius: 27px;
+
+    background: rgba(24,26,35,0.72);
+
+    backdrop-filter: blur(35px) saturate(180%);
+    -webkit-backdrop-filter: blur(35px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.4),
+        inset 0 1px 1px rgba(255,255,255,0.15),
+        0 0 35px rgba(255,48,79,0.08);
+
+    transform: translate(-50%,20px) scale(0.75);
+    transform-origin: bottom center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        transform 0.45s cubic-bezier(.16,1,.3,1),
+        opacity 0.3s,
+        visibility 0.3s;
+}
+
+/* OPEN ANIMATION */
+
+.glass-menu-container.open .glass-menu-panel {
+    transform: translate(-50%,0) scale(1);
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* HEADER */
+
+.glass-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 5px 8px 16px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    color: var(--text);
+}
+
+.glass-menu-status {
+    font-size: 9px;
+    color: #38e7a5;
+    letter-spacing: 0;
+}
+
+/* MENU ITEMS */
+
+.glass-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px;
+
+    margin-bottom: 8px;
+
+    border-radius: 16px;
+
+    color: var(--text);
+    background: rgba(255,255,255,0.045);
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        transform 0.25s,
+        background 0.25s,
+        border 0.25s;
+}
+
+.glass-menu-item:hover {
+    transform: translateX(4px);
+    background: rgba(255,255,255,0.1);
+}
+
+.glass-menu-item.active {
+    background: rgba(255,48,79,0.15);
+    border-color: rgba(255,48,79,0.3);
+    color: #ff526b;
+}
+
+.glass-menu-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+
+    font-size: 17px;
+}
+
+.glass-menu-arrow {
+    margin-left: auto;
+    font-size: 20px;
+    opacity: 0.4;
+}
+
+/* FOOTER */
+
+.glass-menu-footer {
+    text-align: center;
+
+    padding-top: 12px;
+    margin-top: 5px;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* LIGHT MODE */
+
+body.light-mode .glass-menu-panel {
+    background: rgba(245,247,255,0.78);
+    border-color: rgba(255,255,255,0.75);
+}
+
+body.light-mode .glass-menu-item {
+    background: rgba(255,255,255,0.4);
+    border-color: rgba(0,0,0,0.04);
+}
+
+body.light-mode .glass-menu-item.active {
+    background: rgba(255,48,79,0.1);
+    border-color: rgba(255,48,79,0.25);
+}
+
+/* MOBILE */
+
+@media(max-width:500px) {
+    .glass-menu-container {
+        bottom: 20px;
+    }
+
+    .glass-menu-trigger {
+        width: 58px;
+        height: 58px;
+    }
+
+    .glass-menu-panel {
+        width: 285px;
+        bottom: 72px;
+    }
+}
+
 }
