@@ -312,25 +312,52 @@
 
                 <div class="actions-grid">
 
-                    <div class="action-card glass-surface pressable-glass" data-page="react" tabindex="0">
-                        <div class="action-icon">⚡</div>
-                        <h3>React Tools</h3>
-                        <p>Kelola fitur reaction.</p>
-                        <span>Buka React Tools →</span>
-                    </div>
+                    <div class="content-card api-tool-card" data-feature>
+    <div class="section-header">
+        <div>
+            <h2>HD Image Enhancer</h2>
+            <p>Enhance gambar menjadi lebih jernih.</p>
+        </div>
+        <span class="tool-icon">✨</span>
+    </div>
 
-                    <div class="action-card glass-surface pressable-glass" data-page="vote" tabindex="0">
-                        <div class="action-icon">☑</div>
-                        <h3>Vote Tools</h3>
-                        <p>Kelola fitur voting.</p>
-                        <span>Buka Vote Tools →</span>
-                    </div>
+    <div class="tool-form">
+        <label for="winkImage">Pilih gambar</label>
+        <input
+            type="file"
+            id="winkImage"
+            accept="image/png,image/jpeg,image/webp"
+        >
 
-                    <div class="action-card glass-surface pressable-glass" data-page="api" tabindex="0">
-                        <div class="action-icon">⌘</div>
-                        <h3>API Manager</h3>
-                        <p>Kelola endpoint API.</p>
-                        <span>Buka API Manager →</span>
+        <div id="winkPreviewBox" class="image-preview hidden">
+            <img id="winkPreview" alt="Preview gambar">
+        </div>
+
+        <label for="winkMode">Kualitas gambar</label>
+        <select id="winkMode" class="form-control">
+            <option value="hd">HD</option>
+            <option value="ultrahd">Ultra HD</option>
+        </select>
+
+        <button id="winkEnhanceButton" class="api-button">
+            Enhance Image
+        </button>
+
+        <p id="winkStatus" class="api-status">
+            Pilih gambar untuk memulai.
+        </p>
+
+        <div id="winkResultBox" class="result-panel hidden">
+            <h3>Hasil Enhancement</h3>
+            <img id="winkResult" alt="Hasil gambar HD">
+            <a
+                id="winkDownload"
+                class="api-button"
+                href="#"
+                download="Bx8-HD-Image.png"
+            >Download Hasil</a>
+        </div>
+    </div>
                     </div>
 
                 </div>
@@ -345,17 +372,44 @@
                     <p>Tempat fitur santai dan hiburan kecil-kecilan.</p>
                 </div>
 
-                <div class="content-card glass-surface fun-card">
-                    <div class="fun-emoji">🎲</div>
-                    <h3>Random Mood</h3>
+                <div class="content-card api-tool-card" data-feature>
+    <div class="section-header">
+        <div>
+            <h2>Fake Lobby Free Fire</h2>
+            <p>Buat gambar lobby FF dengan nickname pilihanmu.</p>
+        </div>
+        <span class="tool-icon">🎮</span>
+    </div>
 
-                    <p id="funMessage">
-                        Klik tombol di bawah untuk mendapatkan pesan random hari ini.
-                    </p>
+    <div class="tool-form">
+        <label for="fakeFFNickname">Nickname Free Fire</label>
+        <input
+            type="text"
+            id="fakeFFNickname"
+            class="form-control"
+            placeholder="Masukkan nickname..."
+            maxlength="30"
+        >
 
-                    <button id="randomMoodButton" class="pressable-glass" type="button">
-                        Acak Pesan ✨
-                    </button>
+        <button id="fakeFFButton" class="api-button">
+            Generate Lobby
+        </button>
+
+        <p id="fakeFFStatus" class="api-status">
+            Masukkan nickname untuk membuat gambar.
+        </p>
+
+        <div id="fakeFFResultBox" class="result-panel hidden">
+            <h3>Hasil Fake Lobby</h3>
+            <img id="fakeFFResult" alt="Fake Lobby Free Fire">
+            <a
+                id="fakeFFDownload"
+                class="api-button"
+                href="#"
+                download="Bx8-Fake-Lobby-FF.png"
+            >Download Gambar</a>
+        </div>
+    </div>
                 </div>
 
                 <div class="content-card glass-surface">
