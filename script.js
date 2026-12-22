@@ -273,6 +273,24 @@ function addActivity(title, description) {
     }
 }
 
+/* ============================
+   FLOATING NAV ANIMATION
+============================ */
+
+const floatingNav = document.getElementById("floatingNav");
+const navToggle = document.getElementById("navToggle");
+
+navToggle.addEventListener("click", () => {
+    floatingNav.classList.toggle("expanded");
+});
+
+// Close nav after choosing a page
+document.querySelectorAll(".floating-nav .menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+        floatingNav.classList.remove("expanded");
+    });
+});
+
 
 // ==============================
 // INITIALIZE
