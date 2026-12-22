@@ -1,84 +1,361 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HPRV Dashboard</title>
+
+    <title>Bx8¿? Dashboard</title>
+
     <link rel="icon" href="logo.png">
     <link rel="stylesheet" href="style.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="loginPage" class="login-page">
-        <div class="login-card glass-surface">
-            <div class="login-logo"><img src="logo.png" alt="HPRV Logo"></div>
-            <h1>HPRV</h1>
-            <p>Welcome to HPRV Dashboard</p>
-            <button id="googleLogin" class="google-login pressable-glass">
-                <img src="https://www.google.com/favicon.ico" alt="Google"> Login with Google
+
+    <!-- WELCOME PAGE -->
+    <div id="welcomePage" class="welcome-page">
+        <div class="welcome-card glass-surface">
+            <div class="welcome-logo">
+                <img src="logo.png" alt="Bx8¿? Logo">
+            </div>
+
+            <span class="welcome-present">PRESENTS</span>
+
+            <h1>Bx8¿?</h1>
+
+            <p>Welcome to Bx8¿? Dashboard</p>
+
+            <button id="enterWebsite" class="welcome-button pressable-glass">
+                Enter Website <span>→</span>
             </button>
-            <div class="login-footer">Secure Dashboard Access</div>
+
+            <div class="welcome-loading">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="welcome-footer">
+                CREATED BY BAYY OFFICIAL
+            </div>
         </div>
     </div>
 
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-page hidden">
+        <div class="login-card glass-surface">
+
+            <div class="login-logo">
+                <img src="logo.png" alt="Bx8¿? Logo">
+            </div>
+
+            <h1>Bx8¿?</h1>
+
+            <p>Welcome to Bx8¿? Dashboard</p>
+
+            <button id="googleLogin" class="google-login pressable-glass">
+                <span>G</span>
+                Login with Google
+            </button>
+
+            <div class="login-footer">
+                Secure Dashboard Access
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
     <div id="dashboardPage" class="dashboard-page hidden">
+
         <div class="glass-menu-container" id="glassMenu">
-            <button class="glass-menu-trigger pressable-glass" id="glassMenuTrigger" aria-label="Open Menu" aria-expanded="false">
+
+            <button class="glass-menu-trigger pressable-glass"
+                id="glassMenuTrigger"
+                aria-label="Open Menu"
+                aria-expanded="false">
+
                 <span class="menu-symbol">☰</span>
             </button>
+
             <div class="glass-menu-panel glass-surface">
+
                 <div class="glass-menu-header">
-                    <span>HPRV MENU</span><span class="glass-menu-status">● ONLINE</span>
+                    <span>Bx8¿? MENU</span>
+                    <span class="glass-menu-status">● ONLINE</span>
                 </div>
-                <button class="glass-menu-item active pressable-glass" data-page="dashboard"><span class="glass-menu-icon">⌂</span><span>Dashboard</span><span class="glass-menu-arrow">›</span></button>
-                <button class="glass-menu-item pressable-glass" data-page="react"><span class="glass-menu-icon">⚡</span><span>React Tools</span><span class="glass-menu-arrow">›</span></button>
-                <button class="glass-menu-item pressable-glass" data-page="vote"><span class="glass-menu-icon">☑</span><span>Vote Tools</span><span class="glass-menu-arrow">›</span></button>
-                <button class="glass-menu-item pressable-glass" data-page="api"><span class="glass-menu-icon">⌘</span><span>API Manager</span><span class="glass-menu-arrow">›</span></button>
-                <button class="glass-menu-item pressable-glass" data-page="settings"><span class="glass-menu-icon">⚙</span><span>Settings</span><span class="glass-menu-arrow">›</span></button>
-                <div class="glass-menu-footer">BAYY OFFICIAL · HPRV</div>
+
+                <button class="glass-menu-item active pressable-glass" data-page="dashboard">
+                    <span class="glass-menu-icon">⌂</span>
+                    <span>Dashboard</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item pressable-glass" data-page="react">
+                    <span class="glass-menu-icon">⚡</span>
+                    <span>React Tools</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item pressable-glass" data-page="vote">
+                    <span class="glass-menu-icon">☑</span>
+                    <span>Vote Tools</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item pressable-glass" data-page="api">
+                    <span class="glass-menu-icon">⌘</span>
+                    <span>API Manager</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item pressable-glass" data-page="settings">
+                    <span class="glass-menu-icon">⚙</span>
+                    <span>Settings</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <div class="glass-menu-footer">
+                    BAYY OFFICIAL · Bx8¿?
+                </div>
+
             </div>
         </div>
 
         <main class="main-content">
+
             <header class="topbar">
-                <div class="topbar-left"><h2 id="pageTitle">Dashboard</h2><p>Welcome back to HPRV Panel</p></div>
+
+                <div class="topbar-left">
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Welcome back to Bx8¿? Panel</p>
+                </div>
+
                 <div class="topbar-right">
+
+                    <!-- MUSIC PLAYER -->
                     <div class="music-player glass-surface">
-                        <div class="music-disc" id="musicDisc"><div class="disc-center"></div></div>
-                        <div class="music-info"><span class="music-title">DJ Amnesia</span><span class="music-status" id="musicStatus">Ready to play</span></div>
-                        <button id="musicToggle" class="pressable-glass" title="Play / Pause">▶</button>
+
+                        <div class="music-disc" id="musicDisc">
+                            <div class="disc-center"></div>
+                        </div>
+
+                        <div class="music-info">
+                            <span class="music-title">DJ asik</span>
+                            <span class="music-status" id="musicStatus">Ready to play</span>
+                        </div>
+
+                        <button id="musicToggle" class="pressable-glass" title="Play / Pause">
+                            ▶
+                        </button>
+
                     </div>
-                    <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-label="Toggle light and dark theme" aria-checked="false" title="Light / Dark mode"><span class="theme-toggle-thumb"><span class="theme-sun">☀</span><span class="theme-moon">☾</span></span></button>
-                    <div class="profile glass-surface"><img src="logo.png" alt="Profile"><span id="userName">User</span></div>
+
+                    <!-- THEME SWITCH -->
+                    <button id="themeToggle"
+                        class="theme-toggle"
+                        type="button"
+                        role="switch"
+                        aria-label="Toggle light and dark theme"
+                        aria-checked="false"
+                        title="Light / Dark mode">
+
+                        <span class="theme-toggle-thumb">
+                            <span class="theme-sun">☀</span>
+                            <span class="theme-moon">☾</span>
+                        </span>
+                    </button>
+
+                    <!-- PROFILE -->
+                    <div class="profile glass-surface">
+                        <img src="logo.png" alt="Profile">
+                        <span id="userName">User</span>
+                    </div>
+
                 </div>
             </header>
 
+            <!-- DASHBOARD SECTION -->
             <section id="dashboardSection" class="page-section">
-                <div class="welcome-banner glass-surface"><div><h1>Welcome to HPRV</h1><p>Manage your tools and system in one place.</p></div><span class="banner-icon">⚡</span></div>
+
+                <div class="welcome-banner glass-surface">
+                    <div>
+                        <h1>Welcome to Bx8¿?</h1>
+                        <p>Manage your tools and system in one place.</p>
+                    </div>
+
+                    <span class="banner-icon">⚡</span>
+                </div>
+
                 <div class="stats-grid">
-                    <div class="stat-card glass-surface"><p>Total Visitors</p><h2 id="visitorCount">0</h2><span>Website Visitors</span></div>
-                    <div class="stat-card glass-surface"><p>Total React</p><h2 id="reactCount">0</h2><span>React Activity</span></div>
-                    <div class="stat-card glass-surface"><p>Total Vote</p><h2 id="voteCount">0</h2><span>Vote Activity</span></div>
-                    <div class="stat-card glass-surface"><p>System Status</p><h2 class="online-text">Online</h2><span>All systems operational</span></div>
+
+                    <div class="stat-card glass-surface">
+                        <p>Total Visitors</p>
+                        <h2 id="visitorCount">0</h2>
+                        <span>Website Visitors</span>
+                    </div>
+
+                    <div class="stat-card glass-surface">
+                        <p>Total React</p>
+                        <h2 id="reactCount">0</h2>
+                        <span>React Activity</span>
+                    </div>
+
+                    <div class="stat-card glass-surface">
+                        <p>Total Vote</p>
+                        <h2 id="voteCount">0</h2>
+                        <span>Vote Activity</span>
+                    </div>
+
+                    <div class="stat-card glass-surface">
+                        <p>System Status</p>
+                        <h2 class="online-text">Online</h2>
+                        <span>All systems operational</span>
+                    </div>
+
                 </div>
-                <div class="section-header"><h2>Quick Actions</h2><p>Access your tools quickly</p></div>
+
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                    <p>Access your tools quickly</p>
+                </div>
+
                 <div class="actions-grid">
-                    <div class="action-card glass-surface pressable-glass" data-page="react" tabindex="0"><div class="action-icon">⚡</div><h3>React Tools</h3><p>Manage your reaction tools</p><span>Open Tool →</span></div>
-                    <div class="action-card glass-surface pressable-glass" data-page="vote" tabindex="0"><div class="action-icon">☑</div><h3>Vote Tools</h3><p>Manage your voting tools</p><span>Open Tool →</span></div>
-                    <div class="action-card glass-surface pressable-glass" data-page="api" tabindex="0"><div class="action-icon">⌘</div><h3>API Manager</h3><p>Manage API endpoints</p><span>Open Manager →</span></div>
+
+                    <div class="action-card glass-surface pressable-glass"
+                        data-page="react" tabindex="0">
+
+                        <div class="action-icon">⚡</div>
+                        <h3>React Tools</h3>
+                        <p>Manage your reaction tools</p>
+                        <span>Open Tool →</span>
+                    </div>
+
+                    <div class="action-card glass-surface pressable-glass"
+                        data-page="vote" tabindex="0">
+
+                        <div class="action-icon">☑</div>
+                        <h3>Vote Tools</h3>
+                        <p>Manage your voting tools</p>
+                        <span>Open Tool →</span>
+                    </div>
+
+                    <div class="action-card glass-surface pressable-glass"
+                        data-page="api" tabindex="0">
+
+                        <div class="action-icon">⌘</div>
+                        <h3>API Manager</h3>
+                        <p>Manage API endpoints</p>
+                        <span>Open Manager →</span>
+                    </div>
+
                 </div>
-                <div class="section-header"><h2>Recent Activity</h2><p>Your latest dashboard activity</p></div>
-                <div class="activity-card glass-surface" id="activityList"><div class="activity-item"><span class="activity-dot"></span><div><h4>Dashboard Initialized</h4><p>HPRV system is ready</p></div></div></div>
+
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                    <p>Your latest dashboard activity</p>
+                </div>
+
+                <div class="activity-card glass-surface" id="activityList">
+
+                    <div class="activity-item">
+                        <span class="activity-dot"></span>
+                        <div>
+                            <h4>Dashboard Initialized</h4>
+                            <p>Bx8¿? system is ready</p>
+                        </div>
+                    </div>
+
+                </div>
+
             </section>
 
-            <section id="reactSection" class="page-section hidden"><div class="section-header"><h2>React Tools</h2><p>Manage your reaction features</p></div><div class="content-card glass-surface"><h3>React Manager</h3><p>Your React features will appear here.</p><div id="reactTools"></div></div></section>
-            <section id="voteSection" class="page-section hidden"><div class="section-header"><h2>Vote Tools</h2><p>Manage your voting features</p></div><div class="content-card glass-surface"><h3>Vote Manager</h3><p>Your Vote features will appear here.</p><div id="voteTools"></div></div></section>
-            <section id="apiSection" class="page-section hidden"><div class="section-header"><h2>API Manager</h2><p>Manage your API endpoints</p></div><div class="content-card glass-surface"><h3>API Configuration</h3><p>Your API manager will appear here.</p><div id="apiTools"></div></div></section>
-            <section id="settingsSection" class="page-section hidden"><div class="section-header"><h2>Settings</h2><p>Customize your dashboard</p></div><div class="content-card glass-surface"><h3>Dashboard Settings</h3><p>Use the animated theme switch in the top bar to change appearance.</p><button id="settingsThemeToggle" class="pressable-glass">Change Theme</button><button id="logoutButton" class="pressable-glass">Logout</button></div></section>
-            <footer class="dashboard-footer"><p>© 2026 HPRV Dashboard | Created by Bayy</p></footer>
+            <!-- REACT SECTION -->
+            <section id="reactSection" class="page-section hidden">
+
+                <div class="section-header">
+                    <h2>React Tools</h2>
+                    <p>Manage your reaction features</p>
+                </div>
+
+                <div class="content-card glass-surface">
+                    <h3>React Manager</h3>
+                    <p>Your React features will appear here.</p>
+                    <div id="reactTools"></div>
+                </div>
+
+            </section>
+
+            <!-- VOTE SECTION -->
+            <section id="voteSection" class="page-section hidden">
+
+                <div class="section-header">
+                    <h2>Vote Tools</h2>
+                    <p>Manage your voting features</p>
+                </div>
+
+                <div class="content-card glass-surface">
+                    <h3>Vote Manager</h3>
+                    <p>Your Vote features will appear here.</p>
+                    <div id="voteTools"></div>
+                </div>
+
+            </section>
+
+            <!-- API SECTION -->
+            <section id="apiSection" class="page-section hidden">
+
+                <div class="section-header">
+                    <h2>API Manager</h2>
+                    <p>Manage your API endpoints</p>
+                </div>
+
+                <div class="content-card glass-surface">
+                    <h3>API Configuration</h3>
+                    <p>Your API manager will appear here.</p>
+                    <div id="apiTools"></div>
+                </div>
+
+            </section>
+
+            <!-- SETTINGS SECTION -->
+            <section id="settingsSection" class="page-section hidden">
+
+                <div class="section-header">
+                    <h2>Settings</h2>
+                    <p>Customize your dashboard</p>
+                </div>
+
+                <div class="content-card glass-surface">
+                    <h3>Dashboard Settings</h3>
+                    <p>Use the animated theme switch in the top bar to change appearance.</p>
+
+                    <button id="settingsThemeToggle" class="pressable-glass">
+                        Change Theme
+                    </button>
+
+                    <button id="logoutButton" class="pressable-glass">
+                        Logout
+                    </button>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Bx8¿? Dashboard | Created by Bayy</p>
+            </footer>
+
         </main>
     </div>
-    <audio id="backgroundMusic" loop><source src="amnesia.mp3" type="audio/mpeg"></audio>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop>
+        <source src="dj.mp3" type="audio/mpeg">
+    </audio>
+
     <script src="script.js"></script>
+
 </body>
 </html>
