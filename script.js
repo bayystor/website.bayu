@@ -273,23 +273,41 @@ function addActivity(title, description) {
     }
 }
 
-/* ============================
-   FLOATING NAV ANIMATION
-============================ */
 
-const floatingNav = document.getElementById("floatingNav");
-const navToggle = document.getElementById("navToggle");
+/* ================================
+   HPRV LIQUID GLASS MENU
+================================ */
 
-navToggle.addEventListener("click", () => {
-    floatingNav.classList.toggle("expanded");
+const glassMenu = document.getElementById("glassMenu");
+const glassMenuTrigger = document.getElementById("glassMenuTrigger");
+
+glassMenuTrigger.addEventListener("click", () => {
+    glassMenu.classList.toggle("open");
 });
 
-// Close nav after choosing a page
-document.querySelectorAll(".floating-nav .menu-item").forEach(item => {
+// NAVIGATION
+document.querySelectorAll(".glass-menu-item").forEach(item => {
+
     item.addEventListener("click", () => {
-        floatingNav.classList.remove("expanded");
+
+        const page = item.dataset.page;
+
+        if (typeof openPage === "function") {
+            openPage(page);
+        }
+
+        document.querySelectorAll(".glass-menu-item").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        item.classList.add("active");
+
+        // Close popup after selecting a page
+        glassMenu.classList.remove("open");
     });
+
 });
+
 
 
 // ==============================
