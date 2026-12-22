@@ -48,55 +48,41 @@
     <!-- MAIN DASHBOARD -->
     <div id="dashboardPage" class="dashboard-page hidden">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    
+<!-- FLOATING GLASS NAVIGATION -->
+<nav class="floating-nav" id="floatingNav">
 
-            <div class="sidebar-logo">
-                <img src="logo.png" alt="Logo">
-                <span>HPRV</span>
-            </div>
+    <button class="nav-toggle" id="navToggle">
+        <span class="nav-toggle-icon">☰</span>
+        <span class="nav-toggle-text">HPRV MENU</span>
+    </button>
 
-            <div class="sidebar-menu">
+    <div class="nav-items">
 
-                <p class="menu-label">MAIN MENU</p>
+        <button class="menu-item active" data-page="dashboard">
+            <span>▣</span> Dashboard
+        </button>
 
-                <button class="menu-item active" data-page="dashboard">
-                    <span>▣</span>
-                    Dashboard
-                </button>
+        <button class="menu-item" data-page="react">
+            <span>⚡</span> React
+        </button>
 
-                <button class="menu-item" data-page="react">
-                    <span>⚡</span>
-                    React
-                </button>
+        <button class="menu-item" data-page="vote">
+            <span>☑</span> Vote
+        </button>
 
-                <button class="menu-item" data-page="vote">
-                    <span>☑</span>
-                    Vote
-                </button>
+        <button class="menu-item" data-page="api">
+            <span>⌘</span> API Manager
+        </button>
 
-                <p class="menu-label">SYSTEM</p>
+        <button class="menu-item" data-page="settings">
+            <span>⚙</span> Settings
+        </button>
 
-                <button class="menu-item" data-page="api">
-                    <span>⌘</span>
-                    API Manager
-                </button>
+    </div>
 
-                <button class="menu-item" data-page="settings">
-                    <span>⚙</span>
-                    Settings
-                </button>
+</nav>
 
-            </div>
-
-            <div class="sidebar-bottom">
-                <div class="online-status">
-                    <span class="status-dot"></span>
-                    System Online
-                </div>
-            </div>
-
-        </aside>
 
 
         <!-- MAIN CONTENT -->
