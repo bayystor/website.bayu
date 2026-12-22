@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HPRV Web Tools</title>
+    <title>HPRV Dashboard</title>
     <link rel="icon" href="logo.png">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="welcomePage" class="welcome-page">
-        <div class="welcome-card glass-surface">
-            <div class="welcome-logo"><img src="logo.png" alt="HPRV Logo"></div>
-            <span class="welcome-eyebrow">BAYY OFFICIAL PRESENTS</span>
-            <h1>Welcome to <span>HPRV</span></h1>
-            <p class="welcome-description">HPRV Web Tools adalah website yang dibuat oleh Bayy untuk mengumpulkan berbagai tools dan fitur praktis dalam satu tempat.</p>
-            <div class="welcome-features"><span>⚡ Praktis</span><span>✦ Mudah digunakan</span><span>⌘ Satu tempat</span></div>
-            <button id="enterWebsite" class="welcome-enter pressable-glass">Masuk ke Website <span>→</span></button>
-            <p class="welcome-loading"><span class="loading-dot"></span> Menyiapkan halaman utama...</p>
+    <div id="loginPage" class="login-page">
+        <div class="login-card glass-surface">
+            <div class="login-logo"><img src="logo.png" alt="HPRV Logo"></div>
+            <h1>HPRV</h1>
+            <p>Welcome to HPRV Dashboard</p>
+            <button id="googleLogin" class="google-login pressable-glass">
+                <img src="https://www.google.com/favicon.ico" alt="Google"> Login with Google
+            </button>
+            <div class="login-footer">Secure Dashboard Access</div>
         </div>
-        <div class="welcome-credit">CREATED WITH PASSION BY BAYY</div>
     </div>
 
     <div id="dashboardPage" class="dashboard-page hidden">
@@ -29,7 +28,7 @@
             </button>
             <div class="glass-menu-panel glass-surface">
                 <div class="glass-menu-header">
-                    <span>HPRV WEB TOOLS</span><span class="glass-menu-status">● ONLINE</span>
+                    <span>HPRV MENU</span><span class="glass-menu-status">● ONLINE</span>
                 </div>
                 <button class="glass-menu-item active pressable-glass" data-page="dashboard"><span class="glass-menu-icon">⌂</span><span>Dashboard</span><span class="glass-menu-arrow">›</span></button>
                 <button class="glass-menu-item pressable-glass" data-page="react"><span class="glass-menu-icon">⚡</span><span>React Tools</span><span class="glass-menu-arrow">›</span></button>
@@ -42,7 +41,7 @@
 
         <main class="main-content">
             <header class="topbar">
-                <div class="topbar-left"><h2 id="pageTitle">Dashboard</h2><p>Welcome to HPRV Web Tools</p></div>
+                <div class="topbar-left"><h2 id="pageTitle">Dashboard</h2><p>Welcome back to HPRV Panel</p></div>
                 <div class="topbar-right">
                     <div class="music-player glass-surface">
                         <div class="music-disc" id="musicDisc"><div class="disc-center"></div></div>
@@ -55,11 +54,11 @@
             </header>
 
             <section id="dashboardSection" class="page-section">
-                <div class="welcome-banner glass-surface"><div><h1>HPRV Web Tools</h1><p>Berbagai tools dan fitur praktis dalam satu website.</p></div><span class="banner-icon">⚡</span></div>
+                <div class="welcome-banner glass-surface"><div><h1>Welcome to HPRV</h1><p>Manage your tools and system in one place.</p></div><span class="banner-icon">⚡</span></div>
                 <div class="stats-grid">
                     <div class="stat-card glass-surface"><p>Total Visitors</p><h2 id="visitorCount">0</h2><span>Website Visitors</span></div>
-                    <div class="stat-card glass-surface"><p>Total Fitur</p><h2 id="featureCount">0</h2><span>Fitur yang tersedia</span></div>
-                    <div class="stat-card glass-surface"><p>Total Kategori</p><h2 id="categoryCount">3</h2><span>Kategori tools</span></div>
+                    <div class="stat-card glass-surface"><p>Total React</p><h2 id="reactCount">0</h2><span>React Activity</span></div>
+                    <div class="stat-card glass-surface"><p>Total Vote</p><h2 id="voteCount">0</h2><span>Vote Activity</span></div>
                     <div class="stat-card glass-surface"><p>System Status</p><h2 class="online-text">Online</h2><span>All systems operational</span></div>
                 </div>
                 <div class="section-header"><h2>Quick Actions</h2><p>Access your tools quickly</p></div>
@@ -72,11 +71,11 @@
                 <div class="activity-card glass-surface" id="activityList"><div class="activity-item"><span class="activity-dot"></span><div><h4>Dashboard Initialized</h4><p>HPRV system is ready</p></div></div></div>
             </section>
 
-            <section id="reactSection" class="page-section hidden" data-category><div class="section-header"><h2>React Tools</h2><p>Manage your reaction features</p></div><div class="content-card glass-surface"><h3>React Manager</h3><p>Your React features will appear here.</p><div id="reactTools"></div></div></section>
-            <section id="voteSection" class="page-section hidden" data-category><div class="section-header"><h2>Vote Tools</h2><p>Manage your voting features</p></div><div class="content-card glass-surface"><h3>Vote Manager</h3><p>Your Vote features will appear here.</p><div id="voteTools"></div></div></section>
-            <section id="apiSection" class="page-section hidden" data-category><div class="section-header"><h2>API Manager</h2><p>Manage your API endpoints</p></div><div class="content-card glass-surface"><h3>API Configuration</h3><p>Your API manager will appear here.</p><div id="apiTools"></div></div></section>
-            <section id="settingsSection" class="page-section hidden"><div class="section-header"><h2>Settings</h2><p>Customize your dashboard</p></div><div class="content-card glass-surface"><h3>Dashboard Settings</h3><p>Use the animated theme switch in the top bar to change appearance.</p><button id="settingsThemeToggle" class="pressable-glass">Change Theme</button></div></section>
-            <footer class="dashboard-footer"><p>© 2026 HPRV Web Tools | Created by Bayy</p></footer>
+            <section id="reactSection" class="page-section hidden"><div class="section-header"><h2>React Tools</h2><p>Manage your reaction features</p></div><div class="content-card glass-surface"><h3>React Manager</h3><p>Your React features will appear here.</p><div id="reactTools"></div></div></section>
+            <section id="voteSection" class="page-section hidden"><div class="section-header"><h2>Vote Tools</h2><p>Manage your voting features</p></div><div class="content-card glass-surface"><h3>Vote Manager</h3><p>Your Vote features will appear here.</p><div id="voteTools"></div></div></section>
+            <section id="apiSection" class="page-section hidden"><div class="section-header"><h2>API Manager</h2><p>Manage your API endpoints</p></div><div class="content-card glass-surface"><h3>API Configuration</h3><p>Your API manager will appear here.</p><div id="apiTools"></div></div></section>
+            <section id="settingsSection" class="page-section hidden"><div class="section-header"><h2>Settings</h2><p>Customize your dashboard</p></div><div class="content-card glass-surface"><h3>Dashboard Settings</h3><p>Use the animated theme switch in the top bar to change appearance.</p><button id="settingsThemeToggle" class="pressable-glass">Change Theme</button><button id="logoutButton" class="pressable-glass">Logout</button></div></section>
+            <footer class="dashboard-footer"><p>© 2026 HPRV Dashboard | Created by Bayy</p></footer>
         </main>
     </div>
     <audio id="backgroundMusic" loop><source src="amnesia.mp3" type="audio/mpeg"></audio>
