@@ -1,12 +1,9 @@
 /* ==============================
-   HPRV DASHBOARD - SCRIPT
+   HPRV WEB TOOLS - SCRIPT
    CREATED BY BAYY
 ============================== */
 
-const loginPage = document.getElementById("loginPage");
 const dashboardPage = document.getElementById("dashboardPage");
-const googleLogin = document.getElementById("googleLogin");
-const logoutButton = document.getElementById("logoutButton");
 const themeToggle = document.getElementById("themeToggle");
 const settingsThemeToggle = document.getElementById("settingsThemeToggle");
 const musicToggle = document.getElementById("musicToggle");
@@ -18,29 +15,8 @@ const pageTitle = document.getElementById("pageTitle");
 const glassMenu = document.getElementById("glassMenu");
 const glassMenuTrigger = document.getElementById("glassMenuTrigger");
 
-function showDashboard() {
-    loginPage.classList.add("hidden");
-    dashboardPage.classList.remove("hidden");
-    userName.textContent = "Bayy";
-}
-
-googleLogin.addEventListener("click", () => {
-    localStorage.setItem("hprv_login", "true");
-    showDashboard();
-    addActivity("Login Berhasil", "Welcome to HPRV Dashboard");
-    updateVisitors();
-});
-
-if (localStorage.getItem("hprv_login") === "true") showDashboard();
-
-if (logoutButton) {
-    logoutButton.addEventListener("click", () => {
-        localStorage.removeItem("hprv_login");
-        closeGlassMenu();
-        dashboardPage.classList.add("hidden");
-        loginPage.classList.remove("hidden");
-    });
-}
+userName.textContent = "Bayy";
+updateVisitors();
 
 const menuItems = document.querySelectorAll(".glass-menu-item");
 const actionCards = document.querySelectorAll(".action-card");
@@ -122,12 +98,20 @@ backgroundMusic.addEventListener("ended", () => {
 });
 
 function updateVisitors() {
+    // Demo counter: tersimpan di browser/perangkat ini, bukan statistik global.
     let visitors = Number(localStorage.getItem("hprv_visitors") || 0);
     visitors++;
     localStorage.setItem("hprv_visitors", String(visitors));
     document.getElementById("visitorCount").textContent = visitors.toLocaleString("id-ID");
 }
-if (localStorage.getItem("hprv_login") === "true") updateVisitors();
+
+function updateFeatureStats() {
+    const totalFeatures = document.querySelectorAll("[data-feature]").length;
+    const totalCategories = document.querySelectorAll("[data-category]").length;
+    document.getElementById("featureCount").textContent = totalFeatures.toLocaleString("id-ID");
+    document.getElementById("categoryCount").textContent = totalCategories.toLocaleString("id-ID");
+}
+updateFeatureStats();
 
 function addActivity(title, description) {
     const activityList = document.getElementById("activityList");
@@ -162,6 +146,6 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeGlassMenu();
 });
 
-console.log("%c HPRV DASHBOARD ", "background:#ff304f;color:white;font-weight:bold;padding:10px");
+console.log("%c HPRV WEB TOOLS ", "background:#ff304f;color:white;font-weight:bold;padding:10px");
 console.log("Created by Bayy Official");
 console.log("System initialized successfully");
