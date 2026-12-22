@@ -1376,4 +1376,128 @@ body.light-mode .glass-menu-item.active {
         transition-duration:.01ms!important;
         scroll-behavior:auto!important;
     }
+   /* ==============================
+   BX8¿? API TOOLS
+============================== */
+
+.api-tool-card {
+    margin-top: 22px;
+}
+
+.tool-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.tool-form label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-control,
+.tool-form input[type="file"],
+.tool-form input[type="text"],
+.tool-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.tool-form input:focus,
+.tool-form select:focus {
+    border-color: var(--primary);
+}
+
+.api-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 13px 17px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.api-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.api-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.api-status {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.image-preview,
+.result-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.image-preview img,
+.result-panel img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(0,0,0,.08);
+}
+
+.result-panel h3 {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.tool-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 14px;
+    background: var(--primary-glow);
+    font-size: 21px;
+}
+
+@media(max-width:700px) {
+    .api-tool-card {
+        padding: 16px;
+    }
+
+    .image-preview img,
+    .result-panel img {
+        max-height: 320px;
+    }
+} 
 }
