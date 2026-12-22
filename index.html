@@ -1,455 +1,526 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b13">
-    <title>Bx8¿? Web Hub</title>
-    <link rel="icon" href="logo.png">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-</head>
-<body>
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <meta name="theme-color" content="#080b13">  
+    <title>Bx8¿? Web Hub</title>  
+    <link rel="icon" href="logo.png">  
+    <link rel="stylesheet" href="style.css">  
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">  
+</head>  
+<body>  <!-- WELCOME PAGE -->  
+<main id="welcomePage" class="welcome-page">  
+    <section class="welcome-card glass-surface">  
+        <div class="welcome-logo">  
+            <img src="logo.png" alt="Bx8¿? Logo">  
+        </div>  
 
-<!-- WELCOME PAGE -->
-<div id="welcomePage" class="welcome-page">
-    <div class="welcome-card glass">
-        <img src="logo.png" class="welcome-logo" alt="Bx8 Logo"
-             onerror="this.style.display='none'">
-        <span class="eyebrow">PERSONAL WEB HUB</span>
-        <h1>Welcome to <span>Bx8¿?</span></h1>
-        <p class="welcome-description">
-            Your personal space for tools, entertainment, and creativity.
-        </p>
-        <div class="welcome-features">
-            <span>⚡ Tools</span>
-            <span>🎮 Fun Zone</span>
-            <span>🌐 Personal Hub</span>
-        </div>
-        <button id="enterWebsite" class="primary-button">Enter Website →</button>
-        <p class="welcome-loading">Preparing your experience...</p>
-    </div>
-</div>
+        <span class="welcome-eyebrow">Bx8¿? PRESENTS</span>  
 
-<!-- DASHBOARD -->
-<div id="dashboardPage" class="dashboard-page hidden">
+        <h1>Welcome to <span>Bx8¿?</span></h1>  
 
-    <!-- TOPBAR -->
-    <header class="topbar">
-        <div>
-            <span class="eyebrow">BX8¿? WEB HUB</span>
-            <h1 id="pageTitle">Dashboard</h1>
-        </div>
+        <p class="welcome-description">  
+            Bx8¿? adalah personal web hub untuk tools, fun zone,  
+            dan berbagai fitur menarik dalam satu tempat.  
+        </p>  
 
-        <div class="topbar-right">
+        <div class="welcome-features">  
+            <span>⚡ Praktis</span>  
+            <span>✦ Mudah digunakan</span>  
+            <span>⌘ Satu tempat</span>  
+        </div>  
 
-            <div class="music-player glass">
-                <div id="musicDisc" class="music-disc">♫</div>
-                <div class="music-info">
-                    <strong>DJ Bulan</strong>
-                    <small id="musicStatus">Ready to play</small>
-                </div>
-                <button id="musicToggle" class="music-button" aria-label="Play music">▶</button>
-            </div>
+        <button id="enterWebsite" class="welcome-enter pressable-glass" type="button">  
+            Masuk ke Website <span>→</span>  
+        </button>  
 
-            <button id="themeToggle" class="theme-toggle"
-                    role="switch" aria-checked="false"
-                    title="Switch to Light Mode">
-                <span class="theme-toggle-thumb">☾</span>
-            </button>
+        <p class="welcome-loading">  
+            <span class="loading-dot"></span>  
+            Menyiapkan halaman utama...  
+        </p>  
+    </section>  
 
-            <button id="profileButton" class="profile glass">
-                <img src="logo.png" alt="Profile"
-                     onerror="this.src='https://placehold.co/80x80/171c2b/ffffff?text=B'">
-                <span>Bayy Official</span>
-            </button>
-        </div>
-    </header>
+    <div class="welcome-credit">CREATED BY Bx8¿?</div>  
+</main>  
 
-    <main class="main-content">
 
-        <!-- DASHBOARD SECTION -->
-        <section id="dashboardSection">
+<!-- DASHBOARD PAGE -->  
+<div id="dashboardPage" class="dashboard-page hidden">  
 
-            <div class="welcome-banner glass">
-                <div>
-                    <span class="eyebrow">WELCOME BACK</span>
-                    <h1>Hello, <span id="userName">Bayy Official</span> 👋</h1>
-                    <p>Explore your personal web hub and discover something new.</p>
-                </div>
-                <div class="banner-icon">🚀</div>
-            </div>
+    <!-- FLOATING MENU -->  
+    <div class="glass-menu-container" id="glassMenu">  
 
-            <div class="stats-grid">
-                <div class="stat-card glass">
-                    <span>👥 Visitors</span>
-                    <h2 id="visitorCount">0</h2>
-                    <small>Local device counter</small>
-                </div>
-                <div class="stat-card glass">
-                    <span>⚡ Features</span>
-                    <h2 id="featureCount">0</h2>
-                    <small>Available features</small>
-                </div>
-                <div class="stat-card glass">
-                    <span>📂 Categories</span>
-                    <h2 id="categoryCount">0</h2>
-                    <small>Website sections</small>
-                </div>
-                <div class="stat-card glass">
-                    <span>🟢 Status</span>
-                    <h2 class="online-text">Online</h2>
-                    <small>System ready</small>
-                </div>
-            </div>
+        <button  
+            class="glass-menu-trigger pressable-glass"  
+            id="glassMenuTrigger"  
+            aria-label="Open Menu"  
+            aria-expanded="false"  
+            type="button"  
+        >  
+            <span class="menu-symbol">☰</span>  
+        </button>  
 
-            <div class="section-header">
-                <div>
-                    <h2>Explore Website</h2>
-                    <p>Choose a section to get started.</p>
-                </div>
-            </div>
+        <div class="glass-menu-panel glass-surface">  
 
-            <div class="actions-grid">
-                <article class="action-card glass" data-page="tools" data-feature tabindex="0">
-                    <div class="action-icon">🛠️</div>
-                    <h3>Tools Center</h3>
-                    <p>Useful tools for your daily needs.</p>
-                    <span>Explore →</span>
-                </article>
+            <div class="glass-menu-header">  
+                <span>BX8¿? WEB HUB</span>  
+                <span class="glass-menu-status">● ONLINE</span>  
+            </div>  
 
-                <article class="action-card glass" data-page="fun" data-feature tabindex="0">
-                    <div class="action-icon">🎮</div>
-                    <h3>Fun Zone</h3>
-                    <p>Entertainment and fun generators.</p>
-                    <span>Explore →</span>
-                </article>
+            <button class="glass-menu-item active pressable-glass" data-page="dashboard">  
+                <span class="glass-menu-icon">⌂</span>  
+                <span>Dashboard</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-                <article class="action-card glass" data-page="profile" data-feature tabindex="0">
-                    <div class="action-icon">👤</div>
-                    <h3>My Profile</h3>
-                    <p>Get to know me and find my socials.</p>
-                    <span>Explore →</span>
-                </article>
+            <button class="glass-menu-item pressable-glass" data-page="tools">  
+                <span class="glass-menu-icon">⚡</span>  
+                <span>Tools</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-                <article class="action-card glass" data-page="api" data-feature tabindex="0">
-                    <div class="action-icon">🔌</div>
-                    <h3>API Manager</h3>
-                    <p>API information and service status.</p>
-                    <span>Explore →</span>
-                </article>
-            </div>
+            <button class="glass-menu-item pressable-glass" data-page="fun">  
+                <span class="glass-menu-icon">✦</span>  
+                <span>Fun Zone</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-            <div class="section-header">
-                <div>
-                    <h2>Recent Activity</h2>
-                    <p>Your latest website activity.</p>
-                </div>
-            </div>
+            <button class="glass-menu-item pressable-glass" data-page="profile">  
+                <span class="glass-menu-icon">♙</span>  
+                <span>My Profile</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-            <div id="activityList" class="activity-list glass">
-                <div class="activity-item">
-                    <span class="activity-dot"></span>
-                    <div>
-                        <h4>Welcome</h4>
-                        <p>Welcome to Bx8¿? Web Hub.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <button class="glass-menu-item pressable-glass" data-page="react">  
+                <span class="glass-menu-icon">⚡</span>  
+                <span>React Tools</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-        <!-- TOOLS SECTION -->
-        <section id="toolsSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>Tools Center</h2>
-                    <p>Useful tools for your everyday needs.</p>
-                </div>
-            </div>
+            <button class="glass-menu-item pressable-glass" data-page="vote">  
+                <span class="glass-menu-icon">☑</span>  
+                <span>Vote Tools</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-            <div class="actions-grid">
-                <article class="action-card glass" data-feature>
-                    <div class="action-icon">✨</div>
-                    <h3>HD Image Enhancer</h3>
-                    <p>Enhance image quality with Wink API.</p>
-                    <span>Available below ↓</span>
-                </article>
+            <button class="glass-menu-item pressable-glass" data-page="api">  
+                <span class="glass-menu-icon">⌘</span>  
+                <span>API Manager</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-                <article class="action-card glass" data-page="react" tabindex="0">
-                    <div class="action-icon">⚛️</div>
-                    <h3>React Tools</h3>
-                    <p>Reaction tools and utilities.</p>
-                    <span>Open →</span>
-                </article>
+            <button class="glass-menu-item pressable-glass" data-page="settings">  
+                <span class="glass-menu-icon">⚙</span>  
+                <span>Settings</span>  
+                <span class="glass-menu-arrow">›</span>  
+            </button>  
 
-                <article class="action-card glass" data-page="vote" tabindex="0">
-                    <div class="action-icon">🗳️</div>
-                    <h3>Vote Tools</h3>
-                    <p>Voting utilities.</p>
-                    <span>Open →</span>
-                </article>
+            <div class="glass-menu-footer">  
+                Bx8¿? · WEB HUB  
+            </div>  
 
-                <article class="action-card glass" data-page="api" tabindex="0">
-                    <div class="action-icon">🔌</div>
-                    <h3>API Manager</h3>
-                    <p>API information.</p>
-                    <span>Open →</span>
-                </article>
-            </div>
+        </div>  
+    </div>  
 
-            <!-- WINK IMAGE ENHANCER -->
-            <div class="content-card glass api-tool-card" data-feature>
-                <div class="section-header">
-                    <div>
-                        <span class="eyebrow">IMAGE PROCESSING</span>
-                        <h2>HD Image Enhancer</h2>
-                        <p>Make your image clearer with Wink.</p>
-                    </div>
-                    <div class="tool-icon">✨</div>
-                </div>
 
-                <div class="tool-form">
-                    <label for="winkImage">Choose an image</label>
-                    <input type="file" id="winkImage"
-                           accept="image/png,image/jpeg,image/webp">
+    <!-- MAIN CONTENT -->  
+    <main class="main-content">  
 
-                    <div id="winkPreviewBox" class="image-preview hidden">
-                        <img id="winkPreview" alt="Image preview">
-                    </div>
+        <!-- TOPBAR -->  
+        <header class="topbar">  
 
-                    <label for="winkMode">Enhancement mode</label>
-                    <select id="winkMode" class="form-control">
-                        <option value="hd">HD</option>
-                        <option value="ultrahd">Ultra HD</option>
-                    </select>
+            <div class="topbar-left">  
+                <h2 id="pageTitle">Dashboard</h2>  
+                <p>Your personal web hub</p>  
+            </div>  
 
-                    <button id="winkEnhanceButton" class="primary-button">
-                        Enhance Image
-                    </button>
+            <div class="topbar-right">  
 
-                    <p id="winkStatus" class="api-status">
-                        Select an image to get started.
-                    </p>
+                <!-- MUSIC PLAYER -->  
+                <div class="music-player glass-surface">  
 
-                    <div id="winkResultBox" class="result-panel hidden">
-                        <h3>Enhanced Image</h3>
-                        <img id="winkResult" alt="Enhanced image">
-                        <a id="winkDownload" class="primary-button"
-                           href="#" download="Bx8-HD-Image.png">
-                            Download Image
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    <div class="music-disc" id="musicDisc">  
+                        <div class="disc-center"></div>  
+                    </div>  
 
-        <!-- FUN SECTION -->
-        <section id="funSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>Fun Zone</h2>
-                    <p>Take a break and have some fun.</p>
-                </div>
-            </div>
+                    <div class="music-info">  
+                        <span class="music-title">DJ Bulan</span>  
+                        <span class="music-status" id="musicStatus">Ready to play</span>  
+                    </div>  
 
-            <div class="content-card glass fun-card" data-feature>
-                <div class="fun-emoji">🎲</div>
-                <h3>Random Mood</h3>
-                <p id="funMessage">Click the button to get a random message.</p>
-                <button id="randomMoodButton" class="primary-button">
-                    Randomize Mood
-                </button>
-            </div>
+                    <button id="musicToggle" class="pressable-glass" title="Play / Pause">  
+                        ▶  
+                    </button>  
 
-            <!-- FAKE FF -->
-            <div class="content-card glass api-tool-card" data-feature>
-                <div class="section-header">
-                    <div>
-                        <span class="eyebrow">FUN GENERATOR</span>
-                        <h2>Fake Lobby Free Fire</h2>
-                        <p>Create a funny lobby image using a nickname.</p>
-                    </div>
-                    <div class="tool-icon">🎮</div>
-                </div>
+                </div>  
 
-                <div class="tool-form">
-                    <label for="fakeFFNickname">Free Fire nickname</label>
-                    <input type="text" id="fakeFFNickname"
-                           class="form-control"
-                           placeholder="Enter nickname..."
-                           maxlength="30">
+                <!-- THEME SWITCH -->  
+                <button  
+                    id="themeToggle"  
+                    class="theme-toggle"  
+                    type="button"  
+                    role="switch"  
+                    aria-label="Toggle light and dark theme"  
+                    aria-checked="false"  
+                    title="Light / Dark mode"  
+                >  
+                    <span class="theme-toggle-thumb">  
+                        <span class="theme-sun">☀</span>  
+                        <span class="theme-moon">☾</span>  
+                    </span>  
+                </button>  
 
-                    <button id="fakeFFButton" class="primary-button">
-                        Generate Lobby
-                    </button>
+                <!-- PROFILE BUTTON -->  
+                <button  
+                    class="profile glass-surface pressable-glass"  
+                    id="profileButton"  
+                    type="button"  
+                    aria-label="Buka profil Bayy Official"  
+                >  
+                    <img src="logo.png" alt="Profile">  
+                    <span id="userName">Bayy Official</span>  
+                </button>  
 
-                    <p id="fakeFFStatus" class="api-status">
-                        Enter a nickname to generate an image.
-                    </p>
+            </div>  
+        </header>  
 
-                    <div id="fakeFFResultBox" class="result-panel hidden">
-                        <h3>Fake Lobby Result</h3>
-                        <img id="fakeFFResult" alt="Fake Lobby Free Fire">
-                        <a id="fakeFFDownload" class="primary-button"
-                           href="#" download="Bx8-Fake-Lobby-FF.png">
-                            Download Image
-                        </a>
-                    </div>
-                </div>
-            </div>
 
-            <div class="content-card glass fun-card">
-                <div class="fun-emoji">🚧</div>
-                <h3>More Features Coming Soon</h3>
-                <p>More fun features will be added later.</p>
-            </div>
-        </section>
+        <!-- DASHBOARD SECTION -->  
+        <section id="dashboardSection" class="page-section">  
 
-        <!-- PROFILE SECTION -->
-        <section id="profileSection" class="hidden" data-category>
-            <div class="profile-hero glass">
-                <img src="logo.png" alt="Bayy Official"
-                     onerror="this.src='https://placehold.co/120x120/171c2b/ffffff?text=B'">
-                <span class="eyebrow">PERSONAL PROFILE</span>
-                <h2>Bayy Official</h2>
-                <p>Welcome to my personal web!</p>
-                <span class="online-pill">● Online</span>
-            </div>
+            <div class="welcome-banner glass-surface">  
+                <div>  
+                    <h1>Bx8¿? Web Hub</h1>  
+                    <p>Tools, fun zone, dan berbagai hal menarik dalam satu website.</p>  
+                </div>  
 
-            <div class="section-header">
-                <div>
-                    <h2>My Social Media</h2>
-                    <p>Connect with me through these platforms.</p>
-                </div>
-            </div>
+                <span class="banner-icon">⚡</span>  
+            </div>  
 
-            <div class="social-grid">
-                <a class="social-card glass"
-                   href="https://www.tiktok.com/@me_isbayy"
-                   target="_blank" rel="noopener">
-                    <span class="social-icon">♪</span>
-                    <span><strong>TikTok</strong><small>@me_isbayy</small></span>
-                    <b>↗</b>
-                </a>
+            <!-- STATISTICS -->  
+            <div class="stats-grid">  
 
-                <a class="social-card glass"
-                   href="https://whatsapp.com/channel/0029Vb6DfSdIiRoztd0wUa0E"
-                   target="_blank" rel="noopener">
-                    <span class="social-icon">◉</span>
-                    <span><strong>WhatsApp Channel</strong><small>Bayy Official</small></span>
-                    <b>↗</b>
-                </a>
+                <div class="stat-card glass-surface">  
+                    <p>Total Visitors</p>  
+                    <h2 id="visitorCount">0</h2>  
+                    <span>Website Visitors</span>  
+                </div>  
 
-                <a class="social-card glass"
-                   href="https://t.me/Bayysenpay"
-                   target="_blank" rel="noopener">
-                    <span class="social-icon">➤</span>
-                    <span><strong>Telegram</strong><small>@Bayysenpay</small></span>
-                    <b>↗</b>
-                </a>
-            </div>
-        </section>
+                <div class="stat-card glass-surface">  
+                    <p>Total Fitur</p>  
+                    <h2 id="featureCount">0</h2>  
+                    <span>Fitur yang tersedia</span>  
+                </div>  
 
-        <!-- REACT SECTION -->
-        <section id="reactSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>React Tools</h2>
-                    <p>Reaction tools section.</p>
-                </div>
-            </div>
-            <div class="content-card glass">
-                <h3>Coming Soon</h3>
-                <p>React Tools will be available in a future update.</p>
-            </div>
-        </section>
+                <div class="stat-card glass-surface">  
+                    <p>Total Kategori</p>  
+                    <h2 id="categoryCount">3</h2>  
+                    <span>Kategori tersedia</span>  
+                </div>  
 
-        <!-- VOTE SECTION -->
-        <section id="voteSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>Vote Tools</h2>
-                    <p>Voting utilities section.</p>
-                </div>
-            </div>
-            <div class="content-card glass">
-                <h3>Coming Soon</h3>
-                <p>Vote Tools will be available in a future update.</p>
-            </div>
-        </section>
+                <div class="stat-card glass-surface">  
+                    <p>System Status</p>  
+                    <h2 class="online-text">Online</h2>  
+                    <span>All systems operational</span>  
+                </div>  
 
-        <!-- API SECTION -->
-        <section id="apiSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>API Manager</h2>
-                    <p>Information about connected services.</p>
-                </div>
-            </div>
-            <div class="content-card glass">
-                <h3>Connected API Services</h3>
-                <div class="api-info-row">
-                    <span>Wink Image Enhancer</span>
-                    <span class="online-pill">Configured</span>
-                </div>
-                <div class="api-info-row">
-                    <span>Fake Lobby FF</span>
-                    <span class="online-pill">Configured</span>
-                </div>
-                <p class="api-status">
-                    API availability depends on the provider and browser access.
-                </p>
-            </div>
-        </section>
+            </div>  
 
-        <!-- SETTINGS SECTION -->
-        <section id="settingsSection" class="hidden" data-category>
-            <div class="section-header">
-                <div>
-                    <h2>Settings</h2>
-                    <p>Customize your website experience.</p>
-                </div>
-            </div>
-            <div class="content-card glass settings-row">
-                <div>
-                    <h3>Appearance</h3>
-                    <p>Switch between dark and light mode.</p>
-                </div>
-                <button id="settingsThemeToggle" class="secondary-button">
-                    Toggle Theme
-                </button>
-            </div>
-        </section>
 
-    </main>
+            <!-- EXPLORE -->  
+            <div class="section-header">  
+                <h2>Explore Bx8¿?</h2>  
+                <p>Tools, hiburan, dan hal menarik dalam satu tempat.</p>  
+            </div>  
 
-    <!-- FLOATING GLASS MENU -->
-    <div id="glassMenu" class="glass-menu-container">
-        <div class="glass-menu-panel glass">
-            <button class="glass-menu-item active" data-page="dashboard">🏠 <span>Dashboard</span></button>
-            <button class="glass-menu-item" data-page="tools">🛠️ <span>Tools</span></button>
-            <button class="glass-menu-item" data-page="fun">🎮 <span>Fun Zone</span></button>
-            <button class="glass-menu-item" data-page="profile">👤 <span>My Profile</span></button>
-            <button class="glass-menu-item" data-page="react">⚛️ <span>React Tools</span></button>
-            <button class="glass-menu-item" data-page="vote">🗳️ <span>Vote Tools</span></button>
-            <button class="glass-menu-item" data-page="api">🔌 <span>API Manager</span></button>
-            <button class="glass-menu-item" data-page="settings">⚙️ <span>Settings</span></button>
-        </div>
+            <div class="actions-grid">  
 
-        <button id="glassMenuTrigger" class="glass-menu-trigger"
-                aria-expanded="false" aria-label="Open navigation">
-            <span>☰</span>
-        </button>
-    </div>
+                <div class="action-card glass-surface pressable-glass" data-page="tools" tabindex="0">  
+                    <div class="action-icon">⚡</div>  
+                    <h3>Explore Tools</h3>  
+                    <p>Kumpulan alat praktis Bx8¿?</p>  
+                    <span>Open Tools →</span>  
+                </div>  
 
-    <footer class="footer">
-        © 2026 Bx8¿? | Created by Bayy Official
-    </footer>
+                <div class="action-card glass-surface pressable-glass" data-page="fun" tabindex="0">  
+                    <div class="action-icon">✦</div>  
+                    <h3>Fun Zone</h3>  
+                    <p>Fitur santai dan hiburan ringan</p>  
+                    <span>Explore Fun →</span>  
+                </div>  
 
-</div>
+                <div class="action-card glass-surface pressable-glass" data-page="profile" tabindex="0">  
+                    <div class="action-icon">♙</div>  
+                    <h3>My Profile</h3>  
+                    <p>Kenali kreator Bx8¿?</p>  
+                    <span>View Profile →</span>  
+                </div>  
 
-<audio id="backgroundMusic" src="dj.mp3" preload="none"></audio>
+                <div class="action-card glass-surface pressable-glass" data-page="react" tabindex="0">  
+                    <div class="action-icon">⚡</div>  
+                    <h3>React Tools</h3>  
+                    <p>Manage your reaction tools</p>  
+                    <span>Open Tool →</span>  
+                </div>  
+
+                <div class="action-card glass-surface pressable-glass" data-page="vote" tabindex="0">  
+                    <div class="action-icon">☑</div>  
+                    <h3>Vote Tools</h3>  
+                    <p>Manage your voting tools</p>  
+                    <span>Open Tool →</span>  
+                </div>  
+
+                <div class="action-card glass-surface pressable-glass" data-page="api" tabindex="0">  
+                    <div class="action-icon">⌘</div>  
+                    <h3>API Manager</h3>  
+                    <p>Manage API endpoints</p>  
+                    <span>Open Manager →</span>  
+                </div>  
+
+            </div>  
+
+
+            <!-- RECENT ACTIVITY -->  
+            <div class="section-header">  
+                <h2>Recent Activity</h2>  
+                <p>Your latest dashboard activity</p>  
+            </div>  
+
+            <div class="activity-card glass-surface" id="activityList">  
+                <div class="activity-item">  
+                    <span class="activity-dot"></span>  
+                    <div>  
+                        <h4>Dashboard Initialized</h4>  
+                        <p>Bx8¿? system is ready</p>  
+                    </div>  
+                </div>  
+            </div>  
+
+        </section>  
+
+
+        <!-- TOOLS SECTION -->  
+        <section id="toolsSection" class="page-section hidden" data-category>  
+
+            <div class="section-header">  
+                <h2>Tools Center</h2>  
+                <p>Pilih kategori tools yang ingin kamu buka.</p>  
+            </div>  
+
+            <div class="actions-grid">  
+
+                <div class="action-card glass-surface pressable-glass" data-page="react" tabindex="0">  
+                    <div class="action-icon">⚡</div>  
+                    <h3>React Tools</h3>  
+                    <p>Kelola fitur reaction.</p>  
+                    <span>Buka React Tools →</span>  
+                </div>  
+
+                <div class="action-card glass-surface pressable-glass" data-page="vote" tabindex="0">  
+                    <div class="action-icon">☑</div>  
+                    <h3>Vote Tools</h3>  
+                    <p>Kelola fitur voting.</p>  
+                    <span>Buka Vote Tools →</span>  
+                </div>  
+
+                <div class="action-card glass-surface pressable-glass" data-page="api" tabindex="0">  
+                    <div class="action-icon">⌘</div>  
+                    <h3>API Manager</h3>  
+                    <p>Kelola endpoint API.</p>  
+                    <span>Buka API Manager →</span>  
+                </div>  
+
+            </div>  
+        </section>  
+
+
+        <!-- FUN ZONE -->  
+        <section id="funSection" class="page-section hidden" data-category>  
+
+            <div class="section-header">  
+                <h2>Fun Zone</h2>  
+                <p>Tempat fitur santai dan hiburan kecil-kecilan.</p>  
+            </div>  
+
+            <div class="content-card glass-surface fun-card">  
+                <div class="fun-emoji">🎲</div>  
+                <h3>Random Mood</h3>  
+
+                <p id="funMessage">  
+                    Klik tombol di bawah untuk mendapatkan pesan random hari ini.  
+                </p>  
+
+                <button id="randomMoodButton" class="pressable-glass" type="button">  
+                    Acak Pesan ✨  
+                </button>  
+            </div>  
+
+            <div class="content-card glass-surface">  
+                <h3>Coming Soon</h3>  
+                <p>Fitur fun lainnya akan ditambahkan di sini. Bx8¿? akan terus berkembang!</p>  
+            </div>  
+
+        </section>  
+
+
+        <!-- PROFILE SECTION -->  
+        <section id="profileSection" class="page-section hidden" data-category>  
+
+            <div class="section-header">  
+                <h2>My Profile</h2>  
+                <p>Kenalan lebih dekat dengan kreator Bx8¿?.</p>  
+            </div>  
+
+            <div class="profile-hero glass-surface">  
+
+                <div class="profile-avatar">  
+                    <img src="logo.png" alt="Foto profil Bayy Official">  
+                </div>  
+
+                <span class="profile-kicker">CREATOR OF BX8¿?</span>  
+
+                <h2>Bayy Official</h2>  
+
+                <p>Welcome to my personal web!</p>  
+
+                <span class="profile-online">  
+                    <i></i>  
+                    Available online  
+                </span>  
+
+            </div>  
+
+
+            <div class="section-header profile-links-heading">  
+                <h2>Find Me On</h2>  
+                <p>Terhubung melalui akun sosial media.</p>  
+            </div>  
+
+            <div class="social-grid">  
+
+                <a  
+                    class="social-card glass-surface pressable-glass"  
+                    href="https://www.tiktok.com/@me_isbayy"  
+                    target="_blank"  
+                    rel="noopener noreferrer"  
+                >  
+                    <span class="social-icon">♪</span>  
+                    <span>  
+                        <strong>TikTok</strong>  
+                        <small>@me_isbayy</small>  
+                    </span>  
+                    <b>↗</b>  
+                </a>  
+
+                <a  
+                    class="social-card glass-surface pressable-glass"  
+                    href="https://whatsapp.com/channel/0029Vb6DfSdIiRoztd0wUa0E"  
+                    target="_blank"  
+                    rel="noopener noreferrer"  
+                >  
+                    <span class="social-icon">◉</span>  
+                    <span>  
+                        <strong>WhatsApp Channel</strong>  
+                        <small>Follow my channel</small>  
+                    </span>  
+                    <b>↗</b>  
+                </a>  
+
+                <a  
+                    class="social-card glass-surface pressable-glass"  
+                    href="https://t.me/Bayysenpay"  
+                    target="_blank"  
+                    rel="noopener noreferrer"  
+                >  
+                    <span class="social-icon">➤</span>  
+                    <span>  
+                        <strong>Telegram</strong>  
+                        <small>@Bayysenpay</small>  
+                    </span>  
+                    <b>↗</b>  
+                </a>  
+
+            </div>  
+        </section>  
+
+
+        <!-- REACT TOOLS -->  
+        <section id="reactSection" class="page-section hidden" data-category>  
+            <div class="section-header">  
+                <h2>React Tools</h2>  
+                <p>Manage your reaction features</p>  
+            </div>  
+
+            <div class="content-card glass-surface">  
+                <h3>React Manager</h3>  
+                <p>Your React features will appear here.</p>  
+                <div id="reactTools"></div>  
+            </div>  
+        </section>  
+
+
+        <!-- VOTE TOOLS -->  
+        <section id="voteSection" class="page-section hidden" data-category>  
+            <div class="section-header">  
+                <h2>Vote Tools</h2>  
+                <p>Manage your voting features</p>  
+            </div>  
+
+            <div class="content-card glass-surface">  
+                <h3>Vote Manager</h3>  
+                <p>Your Vote features will appear here.</p>  
+                <div id="voteTools"></div>  
+            </div>  
+        </section>  
+
+
+        <!-- API MANAGER -->  
+        <section id="apiSection" class="page-section hidden" data-category>  
+            <div class="section-header">  
+                <h2>API Manager</h2>  
+                <p>Manage your API endpoints</p>  
+            </div>  
+
+            <div class="content-card glass-surface">  
+                <h3>API Configuration</h3>  
+                <p>Your API manager will appear here.</p>  
+                <div id="apiTools"></div>  
+            </div>  
+        </section>  
+
+
+        <!-- SETTINGS -->  
+        <section id="settingsSection" class="page-section hidden">  
+            <div class="section-header">  
+                <h2>Settings</h2>  
+                <p>Customize your dashboard</p>  
+            </div>  
+
+            <div class="content-card glass-surface">  
+                <h3>Dashboard Settings</h3>  
+                <p>Use the animated theme switch in the top bar to change appearance.</p>  
+                <button id="settingsThemeToggle" class="pressable-glass">  
+                    Change Theme  
+                </button>  
+            </div>  
+        </section>  
+
+
+        <!-- FOOTER -->  
+        <footer class="dashboard-footer">  
+            <p>© 2026 Bx8¿? | Created by Bayy Official</p>  
+        </footer>  
+
+    </main>  
+</div>  
+
+
+<!-- BACKGROUND MUSIC -->  
+<audio id="backgroundMusic" loop>  
+    <source src="dj.mp3" type="audio/mpeg">  
+</audio>  
+
 <script src="script.js"></script>
-</body>
+
+</body>  
 </html>
