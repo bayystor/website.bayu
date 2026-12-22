@@ -44,66 +44,59 @@
 
     </div>
 
-
     <!-- MAIN DASHBOARD -->
     <div id="dashboardPage" class="dashboard-page hidden">
 
-    
+        <!-- HPRV LIQUID GLASS MENU -->
+        <div class="glass-menu-container" id="glassMenu">
 
-<!-- HPRV LIQUID GLASS MENU -->
+            <button class="glass-menu-trigger" id="glassMenuTrigger" aria-label="Open Menu" aria-expanded="false">
+                <span class="menu-symbol">☰</span>
+            </button>
 
-<div class="glass-menu-container" id="glassMenu">
+            <div class="glass-menu-panel">
 
-    <button class="glass-menu-trigger" id="glassMenuTrigger">
-        <span class="menu-symbol">☰</span>
-    </button>
+                <div class="glass-menu-header">
+                    <span>HPRV MENU</span>
+                    <span class="glass-menu-status">● ONLINE</span>
+                </div>
 
-    <div class="glass-menu-panel">
+                <button class="glass-menu-item active" data-page="dashboard">
+                    <span class="glass-menu-icon">⌂</span>
+                    <span>Dashboard</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
 
-        <div class="glass-menu-header">
-            <span>HPRV MENU</span>
-            <span class="glass-menu-status">● ONLINE</span>
+                <button class="glass-menu-item" data-page="react">
+                    <span class="glass-menu-icon">⚡</span>
+                    <span>React Tools</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item" data-page="vote">
+                    <span class="glass-menu-icon">☑</span>
+                    <span>Vote Tools</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item" data-page="api">
+                    <span class="glass-menu-icon">⌘</span>
+                    <span>API Manager</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <button class="glass-menu-item" data-page="settings">
+                    <span class="glass-menu-icon">⚙</span>
+                    <span>Settings</span>
+                    <span class="glass-menu-arrow">›</span>
+                </button>
+
+                <div class="glass-menu-footer">
+                    BAYY OFFICIAL · HPRV
+                </div>
+
+            </div>
         </div>
-
-        <button class="glass-menu-item active" data-page="dashboard">
-            <span class="glass-menu-icon">⌂</span>
-            <span>Dashboard</span>
-            <span class="glass-menu-arrow">›</span>
-        </button>
-
-        <button class="glass-menu-item" data-page="react">
-            <span class="glass-menu-icon">⚡</span>
-            <span>React Tools</span>
-            <span class="glass-menu-arrow">›</span>
-        </button>
-
-        <button class="glass-menu-item" data-page="vote">
-            <span class="glass-menu-icon">☑</span>
-            <span>Vote Tools</span>
-            <span class="glass-menu-arrow">›</span>
-        </button>
-
-        <button class="glass-menu-item" data-page="api">
-            <span class="glass-menu-icon">⌘</span>
-            <span>API Manager</span>
-            <span class="glass-menu-arrow">›</span>
-        </button>
-
-        <button class="glass-menu-item" data-page="settings">
-            <span class="glass-menu-icon">⚙</span>
-            <span>Settings</span>
-            <span class="glass-menu-arrow">›</span>
-        </button>
-
-        <div class="glass-menu-footer">
-            BAYY OFFICIAL · HPRV
-        </div>
-
-    </div>
-</div>
-
-
-
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
@@ -153,7 +146,6 @@
 
             </header>
 
-
             <!-- DASHBOARD CONTENT -->
             <section id="dashboardSection" class="page-section">
 
@@ -165,7 +157,6 @@
 
                     <span class="banner-icon">⚡</span>
                 </div>
-
 
                 <!-- STATISTICS -->
                 <div class="stats-grid">
@@ -195,7 +186,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- QUICK ACTIONS -->
                 <div class="section-header">
@@ -228,7 +218,6 @@
 
                 </div>
 
-
                 <!-- ACTIVITY -->
                 <div class="section-header">
                     <h2>Recent Activity</h2>
@@ -249,7 +238,6 @@
 
             </section>
 
-
             <!-- REACT PAGE -->
             <section id="reactSection" class="page-section hidden">
 
@@ -265,7 +253,6 @@
                 </div>
 
             </section>
-
 
             <!-- VOTE PAGE -->
             <section id="voteSection" class="page-section hidden">
@@ -283,7 +270,6 @@
 
             </section>
 
-
             <!-- API PAGE -->
             <section id="apiSection" class="page-section hidden">
 
@@ -299,7 +285,6 @@
                 </div>
 
             </section>
-
 
             <!-- SETTINGS PAGE -->
             <section id="settingsSection" class="page-section hidden">
@@ -324,7 +309,6 @@
 
             </section>
 
-
             <!-- FOOTER -->
             <footer class="dashboard-footer">
                 <p>© 2026 HPRV Dashboard | Created by Bayy</p>
@@ -334,12 +318,10 @@
 
     </div>
 
-
     <!-- AUDIO -->
-   <audio id="backgroundMusic" loop>
-    <source src="amnesia.mp3" type="audio/mpeg">
-   </audio>
-
+    <audio id="backgroundMusic" loop>
+        <source src="amnesia.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
