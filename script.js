@@ -58,6 +58,9 @@ if (logoutButton) {
     logoutButton.addEventListener("click", () => {
         localStorage.removeItem("hprv_login");
 
+        glassMenu.classList.remove("open");
+        glassMenuTrigger.setAttribute("aria-expanded", "false");
+
         dashboardPage.classList.add("hidden");
         loginPage.classList.remove("hidden");
     });
@@ -68,7 +71,7 @@ if (logoutButton) {
 // NAVIGATION
 // ==============================
 
-const menuItems = document.querySelectorAll(".menu-item");
+const menuItems = document.querySelectorAll(".glass-menu-item");
 const actionCards = document.querySelectorAll(".action-card");
 
 const sections = {
@@ -79,14 +82,24 @@ const sections = {
     settings: document.getElementById("settingsSection")
 };
 
+const titles = {
+    dashboard: "Dashboard",
+    react: "React Tools",
+    vote: "Vote Tools",
+    api: "API Manager",
+    settings: "Settings"
+};
+
 function openPage(page) {
+    if (!sections[page]) {
+        return;
+    }
+
     Object.values(sections).forEach(section => {
         section.classList.add("hidden");
     });
 
-    if (sections[page]) {
-        sections[page].classList.remove("hidden");
-    }
+    sections[page].classList.remove("hidden");
 
     menuItems.forEach(item => {
         item.classList.remove("active");
@@ -96,14 +109,6 @@ function openPage(page) {
         }
     });
 
-    const titles = {
-        dashboard: "Dashboard",
-        react: "React Tools",
-        vote: "Vote Tools",
-        api: "API Manager",
-        settings: "Settings"
-    };
-
     pageTitle.textContent = titles[page] || "Dashboard";
 
     addActivity(
@@ -112,12 +117,19 @@ function openPage(page) {
     );
 }
 
+
+// GLASS MENU NAVIGATION
 menuItems.forEach(item => {
     item.addEventListener("click", () => {
         openPage(item.dataset.page);
+
+        glassMenu.classList.remove("open");
+        glassMenuTrigger.setAttribute("aria-expanded", "false");
     });
 });
 
+
+// QUICK ACTION NAVIGATION
 actionCards.forEach(card => {
     card.addEventListener("click", () => {
         openPage(card.dataset.page);
@@ -157,6 +169,7 @@ themeToggle.addEventListener("click", toggleTheme);
 if (settingsThemeToggle) {
     settingsThemeToggle.addEventListener("click", toggleTheme);
 }
+
 
 // LOAD SAVED THEME
 const savedTheme = localStorage.getItem("hprv_theme") || "dark";
@@ -274,40 +287,49 @@ function addActivity(title, description) {
 }
 
 
-/* ================================
-   HPRV LIQUID GLASS MENU
-================================ */
+// ================================
+// HPRV LIQUID GLASS MENU
+// ================================
 
 const glassMenu = document.getElementById("glassMenu");
 const glassMenuTrigger = document.getElementById("glassMenuTrigger");
 
+
+// OPEN / CLOSE POPUP
 glassMenuTrigger.addEventListener("click", () => {
-    glassMenu.classList.toggle("open");
+    const isOpen = glassMenu.classList.toggle("open");
+
+    glassMenuTrigger.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
 });
 
-// NAVIGATION
-document.querySelectorAll(".glass-menu-item").forEach(item => {
 
-    item.addEventListener("click", () => {
-
-        const page = item.dataset.page;
-
-        if (typeof openPage === "function") {
-            openPage(page);
-        }
-
-        document.querySelectorAll(".glass-menu-item").forEach(button => {
-            button.classList.remove("active");
-        });
-
-        item.classList.add("active");
-
-        // Close popup after selecting a page
+// CLOSE MENU WHEN CLICKING OUTSIDE
+document.addEventListener("click", event => {
+    if (!glassMenu.contains(event.target)) {
         glassMenu.classList.remove("open");
-    });
 
+        glassMenuTrigger.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
 });
 
+
+// CLOSE MENU WITH ESCAPE KEY
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        glassMenu.classList.remove("open");
+
+        glassMenuTrigger.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+});
 
 
 // ==============================
