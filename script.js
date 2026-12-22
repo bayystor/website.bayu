@@ -483,7 +483,360 @@ document.addEventListener("keydown", event => {
 
 });
 
+/* ==============================
+   BX8¿? API FEATURES
+   CREATED BY BAYY OFFICIAL
+============================== */
 
+// API ELEMENTS
+const winkImage = document.getElementById("winkImage");
+const winkPreview = document.getElementById("winkPreview");
+const winkPreviewBox = document.getElementById("winkPreviewBox");
+const winkMode = document.getElementById("winkMode");
+const winkEnhanceButton = document.getElementById("winkEnhanceButton");
+const winkStatus = document.getElementById("winkStatus");
+const winkResult = document.getElementById("winkResult");
+const winkResultBox = document.getElementById("winkResultBox");
+const winkDownload = document.getElementById("winkDownload");
+
+const fakeFFNickname = document.getElementById("fakeFFNickname");
+const fakeFFButton = document.getElementById("fakeFFButton");
+const fakeFFStatus = document.getElementById("fakeFFStatus");
+const fakeFFResult = document.getElementById("fakeFFResult");
+const fakeFFResultBox = document.getElementById("fakeFFResultBox");
+const fakeFFDownload = document.getElementById("fakeFFDownload");
+
+// STORE OBJECT URLS
+let winkPreviewURL = null;
+let winkResultURL = null;
+let fakeFFResultURL = null;
+
+// RESPONSE IMAGE URL FINDER
+function findImageURL(data) {
+    if (!data || typeof data !== "object") return null;
+
+    const possibleKeys = [
+        "url",
+        "image",
+        "result",
+        "output",
+        "imageUrl",
+        "image_url",
+        "download",
+        "link"
+    ];
+
+    for (const key of possibleKeys) {
+        const value = data[key];
+
+        if (
+            typeof value === "string" &&
+            (
+                value.startsWith("https://") ||
+                value.startsWith("http://") ||
+                value.startsWith("data:image/")
+            )
+        ) {
+            return value;
+        }
+    }
+
+    for (const key of ["data", "result", "output", "response"]) {
+        if (data[key] && typeof data[key] === "object") {
+            const found = findImageURL(data[key]);
+            if (found) return found;
+        }
+    }
+
+    return null;
+}
+
+// FETCH IMAGE RESULT
+async function getImageResult(response) {
+    const contentType =
+        response.headers.get("content-type") || "";
+
+    if (!response.ok) {
+        throw new Error("Server API memberikan status " + response.status);
+    }
+
+    if (contentType.includes("image/")) {
+        const blob = await response.blob();
+        return URL.createObjectURL(blob);
+    }
+
+    const data = await response.json();
+    const imageURL = findImageURL(data);
+
+    if (!imageURL) {
+        throw new Error(
+            "API merespons, tetapi URL gambar tidak ditemukan."
+        );
+    }
+
+    return imageURL;
+}
+
+// DOWNLOAD IMAGE HELPER
+async function downloadImage(url, filename) {
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Download gagal.");
+        }
+
+        const blob = await response.blob();
+        const objectURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = objectURL;
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(objectURL);
+        }, 3000);
+
+    } catch (error) {
+        // Fallback: open the image URL
+        window.open(url, "_blank", "noopener");
+
+        console.error("Download error:", error);
+    }
+}
+
+/* ==============================
+   HD IMAGE ENHANCER
+============================== */
+
+// IMAGE PREVIEW
+if (winkImage) {
+    winkImage.addEventListener("change", () => {
+        const file = winkImage.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            winkStatus.textContent = "File harus berupa gambar.";
+            winkImage.value = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            winkStatus.textContent =
+                "Ukuran gambar maksimal 10 MB.";
+
+            winkImage.value = "";
+            return;
+        }
+
+        if (winkPreviewURL) {
+            URL.revokeObjectURL(winkPreviewURL);
+        }
+
+        winkPreviewURL = URL.createObjectURL(file);
+
+        winkPreview.src = winkPreviewURL;
+        winkPreviewBox.classList.remove("hidden");
+
+        winkResultBox.classList.add("hidden");
+
+        winkStatus.textContent =
+            "Gambar siap diproses.";
+    });
+}
+
+// ENHANCE BUTTON
+if (winkEnhanceButton) {
+    winkEnhanceButton.addEventListener("click", async () => {
+        const file = winkImage?.files?.[0];
+
+        if (!file) {
+            winkStatus.textContent =
+                "Pilih gambar terlebih dahulu.";
+            return;
+        }
+
+        const mode = winkMode.value;
+
+        winkEnhanceButton.disabled = true;
+        winkEnhanceButton.textContent = "Memproses...";
+        winkStatus.textContent =
+            "Mengunggah gambar ke server...";
+
+        winkResultBox.classList.add("hidden");
+
+        try {
+            // STEP 1: UPLOAD TO IMG402
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const uploadResponse = await fetch(
+                "https://img402.dev/api/free",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            if (!uploadResponse.ok) {
+                throw new Error(
+                    "Upload gagal. Status: " +
+                    uploadResponse.status
+                );
+            }
+
+            const uploadData = await uploadResponse.json();
+
+            if (!uploadData.url) {
+                throw new Error(
+                    "Server upload tidak memberikan URL gambar."
+                );
+            }
+
+            // STEP 2: SEND URL TO WINK API
+            winkStatus.textContent =
+                "Upload berhasil. Sedang meningkatkan kualitas gambar...";
+
+            const apiURL =
+                "https://api.azbry.com/api/tools/wink" +
+                "?url=" + encodeURIComponent(uploadData.url) +
+                "&mode=" + encodeURIComponent(mode);
+
+            const response = await fetch(apiURL);
+
+            const resultURL = await getImageResult(response);
+
+            // STEP 3: SHOW RESULT
+            if (winkResultURL) {
+                URL.revokeObjectURL(winkResultURL);
+            }
+
+            winkResultURL = resultURL;
+
+            winkResult.src = resultURL;
+            winkDownload.href = resultURL;
+
+            winkResultBox.classList.remove("hidden");
+
+            winkStatus.textContent =
+                "Berhasil! Gambar sudah diproses.";
+
+            addActivity(
+                "HD Image Enhancer",
+                "Gambar berhasil diproses dengan mode " + mode.toUpperCase()
+            );
+
+        } catch (error) {
+            console.error("Wink API error:", error);
+
+            winkStatus.textContent =
+                "Gagal: " + error.message +
+                " Jika muncul pesan Failed to fetch, kemungkinan API memblokir CORS.";
+        } finally {
+            winkEnhanceButton.disabled = false;
+            winkEnhanceButton.textContent = "Enhance Image";
+        }
+    });
+}
+
+/* ==============================
+   FAKE LOBBY FREE FIRE
+============================== */
+
+if (fakeFFButton) {
+    fakeFFButton.addEventListener("click", async () => {
+        const nickname =
+            fakeFFNickname.value.trim();
+
+        if (!nickname) {
+            fakeFFStatus.textContent =
+                "Masukkan nickname terlebih dahulu.";
+            fakeFFNickname.focus();
+            return;
+        }
+
+        fakeFFButton.disabled = true;
+        fakeFFButton.textContent = "Generating...";
+
+        fakeFFStatus.textContent =
+            "Sedang membuat gambar Fake Lobby...";
+
+        fakeFFResultBox.classList.add("hidden");
+
+        try {
+            const apiURL =
+                "https://api.nexray.web.id/maker/fakelobyff" +
+                "?nickname=" + encodeURIComponent(nickname);
+
+            const response = await fetch(apiURL);
+
+            const resultURL = await getImageResult(response);
+
+            if (fakeFFResultURL) {
+                URL.revokeObjectURL(fakeFFResultURL);
+            }
+
+            fakeFFResultURL = resultURL;
+
+            fakeFFResult.src = resultURL;
+            fakeFFDownload.href = resultURL;
+
+            fakeFFResultBox.classList.remove("hidden");
+
+            fakeFFStatus.textContent =
+                "Fake Lobby berhasil dibuat untuk " + nickname + "!";
+
+            addActivity(
+                "Fake Lobby FF",
+                "Berhasil membuat Fake Lobby untuk " + nickname
+            );
+
+        } catch (error) {
+            console.error("Fake FF API error:", error);
+
+            fakeFFStatus.textContent =
+                "Gagal membuat gambar: " + error.message +
+                " Jika muncul Failed to fetch, kemungkinan API memblokir CORS.";
+        } finally {
+            fakeFFButton.disabled = false;
+            fakeFFButton.textContent = "Generate Lobby";
+        }
+    });
+}
+
+// DOWNLOAD BUTTONS
+if (winkDownload) {
+    winkDownload.addEventListener("click", async event => {
+        event.preventDefault();
+
+        if (!winkResult.src) return;
+
+        await downloadImage(
+            winkResult.src,
+            "Bx8-HD-Image.png"
+        );
+    });
+}
+
+if (fakeFFDownload) {
+    fakeFFDownload.addEventListener("click", async event => {
+        event.preventDefault();
+
+        if (!fakeFFResult.src) return;
+
+        await downloadImage(
+            fakeFFResult.src,
+            "Bx8-Fake-Lobby-FF.png"
+        );
+    });
+}
+
+console.log("Bx8¿? API Features initialized.");
 // CONSOLE
 console.log(
     "%c Bx8¿? WEB HUB ",
